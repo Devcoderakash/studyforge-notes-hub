@@ -40,8 +40,8 @@ export function Logo({
   className,
   markClassName,
 }: {
-  className?: string;
-  markClassName?: string;
+  className?: string | undefined;
+  markClassName?: string | undefined;
 }) {
   return (
     <span className={cn("flex items-center gap-2.5", className)}>
