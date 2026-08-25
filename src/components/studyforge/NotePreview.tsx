@@ -23,11 +23,11 @@ export function NotePreview({
   subject: string;
   topic: string;
   points: string[];
-  formula?: string;
-  accent?: "violet" | "lavender" | "ink";
-  image?: string;
-  size?: "sm" | "md" | "lg";
-  className?: string;
+  formula?: string | undefined;
+  accent?: "violet" | "lavender" | "ink" | undefined;
+  image?: string | undefined;
+  size?: "sm" | "md" | "lg" | undefined;
+  className?: string | undefined;
 }) {
   if (image) {
     return (
