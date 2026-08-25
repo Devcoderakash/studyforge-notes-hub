@@ -2,7 +2,7 @@ import { cn } from "@/lib/utils";
 import { BRAND } from "@/data/studyforge";
 
 /** StudyForge mark: an open book forming a spark/flame — "forging" knowledge. */
-export function LogoMark({ className }: { className?: string }) {
+export function LogoMark({ className }: { className?: string | undefined }) {
   return (
     <span
       className={cn(
