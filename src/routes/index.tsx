@@ -1,24 +1,60 @@
 import { createFileRoute } from "@tanstack/react-router";
 
-// No head() here: the home route inherits title/description/og/twitter from
-// __root.tsx, and ships no og:image so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
+import { Navbar } from "@/components/studyforge/Navbar";
+import { Hero } from "@/components/studyforge/Hero";
+import { Problem } from "@/components/studyforge/Problem";
+import { Solution } from "@/components/studyforge/Solution";
+import { Subjects } from "@/components/studyforge/Subjects";
+import { DemoNotes } from "@/components/studyforge/DemoNotes";
+import { RequestAnything } from "@/components/studyforge/RequestAnything";
+import { HowItWorks } from "@/components/studyforge/HowItWorks";
+import { Trust } from "@/components/studyforge/Trust";
+import { Faq } from "@/components/studyforge/Faq";
+import { FinalCta } from "@/components/studyforge/FinalCta";
+import { Footer } from "@/components/studyforge/Footer";
+import { WhatsAppFloat } from "@/components/studyforge/WhatsAppFloat";
+
+const TITLE = "StudyForge — Simple Notes. Smart Guidance.";
+const DESCRIPTION =
+  "Handwritten, easy-to-understand and exam-ready notes for college students. Get subject notes, programming notes and custom study material through StudyForge.";
+
 export const Route = createFileRoute("/")({
+  head: () => ({
+    meta: [
+      { title: TITLE },
+      { name: "description", content: DESCRIPTION },
+      {
+        name: "keywords",
+        content:
+          "college notes, handwritten notes, RGPV notes, SISTec notes, CSE notes, engineering notes, programming notes, exam notes, student notes, StudyForge",
+      },
+      { property: "og:title", content: TITLE },
+      { property: "og:description", content: DESCRIPTION },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ],
+  }),
   component: Index,
 });
 
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
 function Index() {
   return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
+    <div className="min-h-screen bg-background">
+      <Navbar />
+      <main>
+        <Hero />
+        <Problem />
+        <Solution />
+        <Subjects />
+        <DemoNotes />
+        <RequestAnything />
+        <HowItWorks />
+        <Trust />
+        <Faq />
+        <FinalCta />
+      </main>
+      <Footer />
+      <WhatsAppFloat />
     </div>
   );
 }
