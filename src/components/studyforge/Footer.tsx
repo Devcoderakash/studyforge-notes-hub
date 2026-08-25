@@ -1,4 +1,5 @@
 import { BRAND, whatsappLink } from "@/data/studyforge";
+import { Logo } from "./Logo";
 
 const links = [
   { label: "Home", href: "#home" },

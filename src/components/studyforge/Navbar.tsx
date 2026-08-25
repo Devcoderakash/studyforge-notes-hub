@@ -3,6 +3,7 @@ import { Menu, X } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { BRAND, NAV_LINKS } from "@/data/studyforge";
 import { WhatsAppCta } from "./WhatsAppCta";
+import { Logo } from "./Logo";
 
 export function Navbar() {
   const [scrolled, setScrolled] = useState(false);
