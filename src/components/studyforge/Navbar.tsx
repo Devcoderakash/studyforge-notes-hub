@@ -3,6 +3,7 @@ import { Menu, X } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { BRAND, NAV_LINKS } from "@/data/studyforge";
 import { WhatsAppCta } from "./WhatsAppCta";
+import { Logo } from "./Logo";
 
 export function Navbar() {
   const [scrolled, setScrolled] = useState(false);
@@ -25,17 +26,15 @@ export function Navbar() {
       )}
     >
       <nav className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6">
-        <a href="#home" className="flex items-center gap-2.5" onClick={() => setOpen(false)}>
-          <span className="bg-gradient-primary flex h-9 w-9 items-center justify-center rounded-xl text-base font-bold text-primary-foreground">
-            S
-          </span>
-          <span className="leading-none">
-            <span className="block text-base font-extrabold tracking-tight">{BRAND.name}</span>
-            <span className="mt-0.5 block text-[0.65rem] font-medium tracking-[0.14em] text-muted-foreground">
-              by {BRAND.parent}
-            </span>
-          </span>
+        <a
+          href="#home"
+          className="flex items-center transition-transform hover:scale-[1.02]"
+          onClick={() => setOpen(false)}
+          aria-label={`${BRAND.name} home`}
+        >
+          <Logo />
         </a>
+
 
         <ul className="hidden items-center gap-1 md:flex">
           {NAV_LINKS.map((link) => (

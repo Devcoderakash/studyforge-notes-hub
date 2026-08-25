@@ -17,13 +17,17 @@ export function Problem() {
         <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {PROBLEMS.map((problem, i) => (
             <Reveal key={problem.title} delay={i * 70}>
-              <article className="h-full rounded-3xl border border-border bg-card p-6 shadow-soft transition-all duration-300 hover:-translate-y-1 hover:shadow-card">
-                <span className="text-2xl" aria-hidden>
+              <article className="group h-full rounded-3xl border border-border bg-card p-6 shadow-soft transition-all duration-300 hover:-translate-y-1 hover:border-primary/30 hover:shadow-card">
+                <span
+                  className="flex h-11 w-11 items-center justify-center rounded-2xl border border-border bg-secondary text-xl transition-colors group-hover:border-primary/30 group-hover:bg-primary/10"
+                  aria-hidden
+                >
                   {problem.icon}
                 </span>
                 <h3 className="mt-4 text-base font-bold">{problem.title}</h3>
                 <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{problem.text}</p>
               </article>
+
             </Reveal>
           ))}
         </div>
