@@ -12,8 +12,8 @@ export const BRAND = {
   focusNote: "Currently focused on SISTec / RGPV juniors",
 };
 
-/** Replace with the real number in international format, e.g. 919876543210 */
-export const WHATSAPP_NUMBER = "[YOUR_WHATSAPP_NUMBER]";
+/** Real number in international format (91 = India). */
+export const WHATSAPP_NUMBER = "917067558299";
 
 const BASE_MESSAGE = `Hi StudyForge! 👋 I want to check the available notes.
 
