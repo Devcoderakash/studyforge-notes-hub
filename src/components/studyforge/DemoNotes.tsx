@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { ArrowLeft, X } from "lucide-react";
+import { ArrowLeft, FileText, X } from "lucide-react";
 import { DEMO_NOTES, type DemoNote } from "@/data/studyforge";
 import { NotePreview } from "./NotePreview";
 import { StatusBadge } from "./StatusBadge";
