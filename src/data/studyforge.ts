@@ -375,9 +375,17 @@ export const REQUEST_TOPICS = [
 ];
 
 export const STEPS = [
-  { number: "01", title: "Tell Us", text: "Send your semester, subject or topic on WhatsApp." },
-  { number: "02", title: "Check the Demo", text: "We'll show you the available notes or relevant preview." },
-  { number: "03", title: "Get Your Notes", text: "Once confirmed, you'll receive the required material." },
+  { number: "01", title: "Explore", text: "Find your RGPV subject, programming topic or custom requirement." },
+  {
+    number: "02",
+    title: "Get a Demo / Choose Notes",
+    text: "RGPV subjects: request a free Unit 1 demo. Programming, custom or technical notes: order directly.",
+  },
+  {
+    number: "03",
+    title: "WhatsApp",
+    text: "Tell StudyForge what you need and receive your notes on WhatsApp.",
+  },
 ];
 
 export const TRUST_POINTS = [
