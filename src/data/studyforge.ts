@@ -292,12 +292,11 @@ export const DEMO_NOTES: DemoNote[] = [
     id: "physics-unit-1-quantum",
     subject: "Engineering Physics",
     topic: "Module 1 — Wave Nature of Particles & Schrödinger Equation",
-    status: "Demo Available",
+    status: "Available",
     category: "rgpv",
     units: 5,
     description:
       "Module 1 covers classical vs quantum physics, de Broglie waves, Heisenberg uncertainty, wave function and the Schrödinger equation — with clean diagrams, boxed formulas and key takeaways on every page.",
-    image: physicsUnit1Page1.url,
     accent: "violet",
     points: [
       "Classical vs Quantum comparison tables",
