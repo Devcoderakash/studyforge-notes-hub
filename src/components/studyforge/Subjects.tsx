@@ -6,8 +6,9 @@ import { WhatsAppCta } from "./WhatsAppCta";
 import { Reveal } from "./Reveal";
 
 export function Subjects() {
-  const [active, setActive] = useState(SEMESTERS[1]!.id);
+  const [active, setActive] = useState(SEMESTERS[0]!.id);
   const semester = SEMESTERS.find((s) => s.id === active) ?? SEMESTERS[0]!;
+
 
   return (
     <section id="subjects" className="py-16 sm:py-24">
