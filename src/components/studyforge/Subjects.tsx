@@ -46,17 +46,52 @@ export function Subjects() {
         </Reveal>
 
         <div className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-          {semester.subjects.map((subject, i) => (
-            <Reveal key={`${semester.id}-${subject.code}-${subject.name}`} delay={i * 40}>
-              <article className="flex h-full items-start justify-between gap-3 rounded-3xl border border-border bg-card p-5 shadow-soft transition-all duration-300 hover:-translate-y-0.5 hover:border-primary/30 hover:shadow-card">
-                <div>
-                  <p className="text-[0.7rem] font-bold tracking-widest text-primary">{subject.code}</p>
-                  <h3 className="mt-1.5 text-sm leading-snug font-semibold">{subject.name}</h3>
-                </div>
-                <StatusBadge status={subject.status} />
-              </article>
-            </Reveal>
-          ))}
+          {semester.subjects.map((subject, i) => {
+            const hasDemo = subject.status === "Demo Available" || subject.status === "Available";
+            return (
+              <Reveal key={`${semester.id}-${subject.code}-${subject.name}`} delay={i * 40}>
+                <article className="flex h-full flex-col rounded-3xl border border-border bg-card p-5 shadow-soft transition-all duration-300 hover:-translate-y-0.5 hover:border-primary/30 hover:shadow-card">
+                  <div className="flex items-start justify-between gap-3">
+                    <div>
+                      <p className="text-[0.7rem] font-bold tracking-widest text-primary">
+                        {subject.code}
+                      </p>
+                      <h3 className="mt-1.5 text-sm leading-snug font-semibold">{subject.name}</h3>
+                    </div>
+                    <StatusBadge status={subject.status} />
+                  </div>
+                  <div className="mt-auto pt-4">
+                    {hasDemo ? (
+                      <>
+                        <p className="text-[0.65rem] font-bold tracking-wide text-whatsapp uppercase">
+                          Free Unit 1 Demo
+                        </p>
+                        <WhatsAppCta
+                          variant="whatsapp"
+                          size="sm"
+                          className="mt-2 w-full"
+                          message={demoRequestMessage(subject.name)}
+                          ariaLabel={`Get free Unit 1 demo for ${subject.name} on WhatsApp`}
+                        >
+                          📲 Get Free Demo
+                        </WhatsAppCta>
+                      </>
+                    ) : (
+                      <WhatsAppCta
+                        variant="outline"
+                        size="sm"
+                        className="w-full"
+                        message={`Hi StudyForge! 👋\nI want notes for ${subject.name} (${subject.code}).\nRequirement:`}
+                        ariaLabel={`Request ${subject.name} notes on WhatsApp`}
+                      >
+                        📲 Request on WhatsApp
+                      </WhatsAppCta>
+                    )}
+                  </div>
+                </article>
+              </Reveal>
+            );
+          })}
         </div>
 
         <Reveal delay={60}>
