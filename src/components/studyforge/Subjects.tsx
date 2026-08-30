@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { SEMESTERS } from "@/data/studyforge";
+import { COMING_SOON_YEARS, CUSTOM_NOTES, SEMESTERS } from "@/data/studyforge";
 import { cn } from "@/lib/utils";
 import { StatusBadge } from "./StatusBadge";
 import { WhatsAppCta } from "./WhatsAppCta";
