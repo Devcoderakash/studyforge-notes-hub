@@ -399,7 +399,10 @@ export const FAQS = [
     q: "Are these official college notes?",
     a: "No. StudyForge provides independently prepared student-friendly notes for learning and exam preparation.",
   },
-  { q: "Can I see the notes before getting them?", a: "Yes. Selected topics have demo previews." },
+  {
+    q: "Can I see the notes before getting them?",
+    a: "Yes. For RGPV subjects we send a free Unit 1 demo on WhatsApp so you can check the quality first. Programming, technical and custom notes are paid and don't include a free demo.",
+  },
   { q: "Can I request a specific topic?", a: "Yes. Send the topic, unit or subject on WhatsApp." },
   { q: "Do you provide programming notes?", a: "Yes. Programming and technical topics can also be requested." },
   {
