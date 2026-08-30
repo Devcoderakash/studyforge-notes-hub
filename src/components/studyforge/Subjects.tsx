@@ -59,13 +59,36 @@ export function Subjects() {
           ))}
         </div>
 
+        <Reveal delay={60}>
+          <div className="mt-8 rounded-3xl border border-border bg-card p-6 shadow-soft">
+            <p className="text-sm font-semibold">Other years</p>
+            <p className="mt-1 text-sm text-muted-foreground">
+              Every 1st-year subject has 5 units with topic-by-topic notes. Later years are being
+              added — but you can still request anything from them right now.
+            </p>
+            <ul className="mt-4 flex flex-wrap gap-2">
+              {COMING_SOON_YEARS.map((year) => (
+                <li key={year.label} className="flex items-center gap-2 rounded-full border border-border bg-secondary px-3 py-1.5">
+                  <span className="text-xs font-semibold">{year.label}</span>
+                  <StatusBadge status="Coming Soon" />
+                </li>
+              ))}
+            </ul>
+          </div>
+        </Reveal>
+
         <Reveal delay={80}>
-          <div className="mt-8 flex flex-col items-start gap-3 rounded-3xl border border-dashed border-primary/30 bg-accent/40 p-6 sm:flex-row sm:items-center sm:justify-between">
+          <div className="mt-4 flex flex-col items-start gap-3 rounded-3xl border border-dashed border-primary/30 bg-accent/40 p-6 sm:flex-row sm:items-center sm:justify-between">
             <p className="text-sm text-muted-foreground">
               Notes are student-prepared for the RGPV curriculum — not official college material. Your
               subject not listed here?
             </p>
-            <WhatsAppCta variant="ink" size="sm" details={{ semester: "", subject: "", topic: "" }}>
+            <WhatsAppCta
+              variant="ink"
+              size="sm"
+              className="w-full shrink-0 sm:w-auto"
+              message={CUSTOM_NOTES.message}
+            >
               📲 Ask about a subject
             </WhatsAppCta>
           </div>
