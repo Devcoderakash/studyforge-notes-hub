@@ -9,13 +9,14 @@ export function Programming() {
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <Reveal className="max-w-2xl">
           <span className="inline-flex items-center rounded-full bg-primary-soft px-3 py-1 text-[0.7rem] font-bold tracking-wide text-accent-foreground uppercase">
-            Programming &amp; Tech
+            Paid Notes
           </span>
           <h2 className="mt-4 text-3xl font-extrabold tracking-tight text-balance sm:text-4xl">
-            Programming &amp; Tech Notes 💻
+            Programming &amp; Developer Notes 💻
           </h2>
           <p className="mt-3 text-base text-muted-foreground">
-            Short, practical notes with code and output — not 3-page theory.
+            Short, practical notes with code and output — not 3-page theory. These are paid notes
+            (no free demo); pricing is shown on each card.
           </p>
         </Reveal>
 
