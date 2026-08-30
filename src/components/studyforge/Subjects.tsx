@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { COMING_SOON_YEARS, CUSTOM_NOTES, SEMESTERS, demoRequestMessage } from "@/data/studyforge";
+import { CUSTOM_NOTES, SEMESTERS, YEAR_AVAILABILITY, demoRequestMessage } from "@/data/studyforge";
 import { cn } from "@/lib/utils";
 import { StatusBadge } from "./StatusBadge";
 import { WhatsAppCta } from "./WhatsAppCta";
@@ -95,20 +95,46 @@ export function Subjects() {
         </div>
 
         <Reveal delay={60}>
-          <div className="mt-8 rounded-3xl border border-border bg-card p-6 shadow-soft">
-            <p className="text-sm font-semibold">Other years</p>
-            <p className="mt-1 text-sm text-muted-foreground">
-              Every 1st-year subject has 5 units with topic-by-topic notes. Later years are being
-              added — but you can still request anything from them right now.
+          <div className="mt-10 rounded-3xl border border-border bg-card p-6 shadow-soft sm:p-8">
+            <h3 className="text-xl font-extrabold tracking-tight sm:text-2xl">
+              Notes Across Your B.Tech Journey
+            </h3>
+            <p className="mt-2 max-w-2xl text-sm text-muted-foreground">
+              Looking for notes beyond 1st year? We&apos;ve got you covered. Tell us your year and
+              requirement on WhatsApp.
             </p>
-            <ul className="mt-4 flex flex-wrap gap-2">
-              {COMING_SOON_YEARS.map((year) => (
-                <li key={year.label} className="flex items-center gap-2 rounded-full border border-border bg-secondary px-3 py-1.5">
-                  <span className="text-xs font-semibold">{year.label}</span>
-                  <StatusBadge status="Coming Soon" />
-                </li>
+            <div className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+              {YEAR_AVAILABILITY.map((year) => (
+                <article
+                  key={year.label}
+                  className="flex h-full flex-col rounded-2xl border border-border bg-background p-5 shadow-soft transition-all duration-300 hover:-translate-y-0.5 hover:border-primary/30 hover:shadow-card"
+                >
+                  <p className="text-sm font-bold">{year.label}</p>
+                  <StatusBadge status={year.status} className="mt-2 self-start" />
+                  <p className="mt-3 text-xs leading-relaxed text-muted-foreground">{year.note}</p>
+                  <div className="mt-auto pt-4">
+                    {year.href ? (
+                      <a
+                        href={year.href}
+                        className="inline-flex w-full items-center justify-center rounded-xl border border-border bg-card px-4 py-2 text-xs font-semibold transition-colors hover:border-primary/40 hover:text-primary"
+                      >
+                        {year.cta}
+                      </a>
+                    ) : (
+                      <WhatsAppCta
+                        variant="whatsapp"
+                        size="sm"
+                        className="w-full"
+                        message={year.message ?? CUSTOM_NOTES.message}
+                        ariaLabel={`Ask about ${year.label} notes on WhatsApp`}
+                      >
+                        📲 {year.cta}
+                      </WhatsAppCta>
+                    )}
+                  </div>
+                </article>
               ))}
-            </ul>
+            </div>
           </div>
         </Reveal>
 

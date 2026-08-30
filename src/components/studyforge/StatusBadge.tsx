@@ -6,6 +6,7 @@ const styles: Record<SubjectStatus, string> = {
   Available: "bg-whatsapp/15 text-whatsapp",
   "Coming Soon": "bg-muted text-muted-foreground",
   Request: "bg-accent text-accent-foreground",
+  "Notes Available": "bg-whatsapp/15 text-whatsapp",
 };
 
 export function StatusBadge({ status, className }: { status: SubjectStatus; className?: string }) {

@@ -23,12 +23,26 @@ export function PlanCard({ plan }: { plan: PriceCard }) {
         ) : null}
       </div>
 
-      <p className="mt-4 flex items-baseline gap-2">
-        <span className="text-3xl font-extrabold tracking-tight">{plan.price}</span>
+      <div className="mt-4">
+        <p className="flex items-baseline gap-2">
+          {plan.originalPrice ? (
+            <span className="text-lg font-bold text-muted-foreground line-through">
+              {plan.originalPrice}
+            </span>
+          ) : null}
+          <span className="text-3xl font-extrabold tracking-tight">{plan.price}</span>
+        </p>
         {plan.priceNote ? (
-          <span className="text-xs font-semibold text-primary">{plan.priceNote}</span>
+          <span className="mt-2 inline-flex rounded-full bg-primary-soft px-2.5 py-1 text-[0.65rem] font-bold tracking-wider text-accent-foreground uppercase">
+            {plan.priceNote}
+          </span>
         ) : null}
-      </p>
+        {plan.originalPrice ? (
+          <p className="mt-2 text-xs text-muted-foreground">
+            Regular price {plan.originalPrice} — limited-time launch offer.
+          </p>
+        ) : null}
+      </div>
 
       <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{plan.description}</p>
 
