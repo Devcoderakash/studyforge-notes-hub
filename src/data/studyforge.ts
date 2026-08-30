@@ -227,13 +227,13 @@ export const DEMO_NOTES: DemoNote[] = [
     subject: "Engineering Physics",
     topic: "Unit 1 — Wave Nature of Particles & Schrödinger Equation",
     status: "Demo Available",
+    category: "rgpv",
+    units: 5,
     description:
-      "Full Unit 1 sample: classical vs quantum physics, de Broglie waves, Heisenberg uncertainty, wave function and the Schrödinger equation — with clean diagrams, boxed formulas and key takeaways on every page.",
+      "Unit 1 covers classical vs quantum physics, de Broglie waves, Heisenberg uncertainty, wave function and the Schrödinger equation — with clean diagrams, boxed formulas and key takeaways on every page.",
     image: physicsUnit1Page1.url,
-    pdf: physicsUnit1Pdf.url,
     accent: "violet",
     points: [
-      "11-page complete unit sample (free)",
       "Classical vs Quantum comparison tables",
       "de Broglie, Heisenberg & Schrödinger derivations",
       "Diagrams + boxed formulas + key takeaways",
@@ -245,18 +245,21 @@ export const DEMO_NOTES: DemoNote[] = [
     subject: "Engineering Physics",
     topic: "Wave Optics",
     status: "Demo Available",
+    category: "rgpv",
+    units: 5,
     description:
       "Interference, diffraction and polarization explained with clean diagrams, derivations and the questions that actually repeat in exams.",
     accent: "violet",
     points: ["Young's double slit — full setup", "Fringe width derivation", "Diagram + labelled rays"],
     formula: "β = λD / d",
   },
-
   {
     id: "maths-differential-equations",
     subject: "Mathematics",
     topic: "Differential Equations",
     status: "Demo Available",
+    category: "rgpv",
+    units: 5,
     description:
       "Order, degree, variable separable, linear and exact equations — with a solved example after every single rule.",
     accent: "lavender",
@@ -268,6 +271,8 @@ export const DEMO_NOTES: DemoNote[] = [
     subject: "Basic Computer Engineering",
     topic: "Number System",
     status: "Demo Available",
+    category: "rgpv",
+    units: 5,
     description:
       "Binary, octal, hexadecimal conversions and complements — step-by-step, in the simplest language possible.",
     accent: "ink",
@@ -275,10 +280,24 @@ export const DEMO_NOTES: DemoNote[] = [
     formula: "(1011)₂ = (11)₁₀",
   },
   {
+    id: "chemistry-water-tech",
+    subject: "Engineering Chemistry",
+    topic: "Water Technology & Analysis",
+    status: "Available",
+    category: "rgpv",
+    units: 5,
+    description:
+      "Hardness, softening methods, numericals and treatment processes written the way examiners expect the answer.",
+    accent: "lavender",
+    points: ["Hardness numericals solved", "Softening methods compared", "Diagram-based answers"],
+    formula: "1 ppm = 1 mg/L",
+  },
+  {
     id: "cpp-oop",
     subject: "C++",
     topic: "Object-Oriented Programming",
     status: "Available",
+    category: "tech",
     description:
       "Classes, objects, inheritance, polymorphism and constructors with short runnable code snippets, not 3-page theory.",
     accent: "violet",
@@ -290,35 +309,17 @@ export const DEMO_NOTES: DemoNote[] = [
     subject: "Python",
     topic: "Functions & Lists",
     status: "Available",
+    category: "tech",
     description:
       "Functions, arguments, list methods and slicing — written like someone is explaining it to you on a bench.",
     accent: "lavender",
     points: ["*args / **kwargs made easy", "List slicing cheat sheet", "Practice set"],
     formula: "def add(a, b): return a + b",
   },
-  {
-    id: "dbms-normalization",
-    subject: "DBMS",
-    topic: "Normalization",
-    status: "Available",
-    description:
-      "1NF to BCNF with one running example carried through every form, so you finally see the difference.",
-    accent: "ink",
-    points: ["Functional dependency basics", "1NF → BCNF flow", "Decomposition example"],
-    formula: "A → B, B → C ⇒ A → C",
-  },
-  {
-    id: "ml-linear-regression",
-    subject: "Machine Learning",
-    topic: "Linear Regression",
-    status: "Coming Soon",
-    description:
-      "Cost function, gradient descent and evaluation metrics with intuition first, maths second.",
-    accent: "violet",
-    points: ["Intuition + graph", "Gradient descent steps", "R² explained simply"],
-    formula: "y = mx + c",
-  },
 ];
+
+/** RGPV academic notes only — these get the free Unit 1 demo via WhatsApp. */
+export const RGPV_DEMO_NOTES = DEMO_NOTES.filter((n) => n.category === "rgpv");
 
 export const PROBLEMS = [
   {
