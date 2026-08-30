@@ -79,7 +79,7 @@ export function Pricing() {
             <Reveal
               key={plan.id}
               delay={i * 60}
-              className={plan.featured ? "sm:col-span-2 lg:col-span-1" : undefined}
+              className={plan.featured ? "sm:col-span-2 lg:col-span-1" : ""}
             >
               <PlanCard plan={plan} />
             </Reveal>
