@@ -35,10 +35,15 @@ export function NotePreview({
         src={image}
         alt={`${subject} — ${topic} notes preview`}
         loading="lazy"
-        className={cn("h-full w-full rounded-2xl object-cover", className)}
+        className={cn(
+          "h-full w-full rounded-2xl bg-card",
+          size === "lg" ? "object-contain" : "object-cover object-top",
+          className,
+        )}
       />
     );
   }
+
 
   const scale = size === "sm" ? "text-[0.6rem]" : size === "lg" ? "text-sm" : "text-xs";
 
