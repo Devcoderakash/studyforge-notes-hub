@@ -49,6 +49,8 @@ function Index() {
         <Solution />
         <Subjects />
         <DemoNotes />
+        <Pricing />
+        <Programming />
         <RequestAnything />
         <HowItWorks />
         <Trust />
