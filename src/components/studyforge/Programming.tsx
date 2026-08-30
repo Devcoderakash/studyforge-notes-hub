@@ -30,7 +30,12 @@ export function Programming() {
 
         <Reveal delay={80}>
           <div className="mt-6 flex flex-col items-start gap-4 rounded-3xl border border-dashed border-primary/30 bg-accent/40 p-6 sm:flex-row sm:items-center sm:justify-between">
-            <p className="text-sm text-muted-foreground">{OTHER_TECH_REQUEST.text}</p>
+            <div>
+              <p className="text-[0.7rem] font-bold tracking-widest text-primary uppercase">
+                {OTHER_TECH_REQUEST.priceLabel}
+              </p>
+              <p className="mt-1 text-sm text-muted-foreground">{OTHER_TECH_REQUEST.text}</p>
+            </div>
             <WhatsAppCta
               message={OTHER_TECH_REQUEST.message}
               variant="ink"
