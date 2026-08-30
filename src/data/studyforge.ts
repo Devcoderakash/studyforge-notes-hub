@@ -2,8 +2,6 @@
  * StudyForge content configuration.
  * Update brand info, WhatsApp number, subjects and demo notes here only.
  */
-import physicsUnit1Page1 from "@/assets/physics-unit-1-page-1.jpg.asset.json";
-
 
 export const BRAND = {
   name: "StudyForge",
