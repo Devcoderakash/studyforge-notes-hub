@@ -125,7 +125,7 @@ export function Subjects() {
                         variant="whatsapp"
                         size="sm"
                         className="w-full"
-                        message={year.message}
+                        message={year.message ?? CUSTOM_NOTES.message}
                         ariaLabel={`Ask about ${year.label} notes on WhatsApp`}
                       >
                         📲 {year.cta}
