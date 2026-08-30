@@ -64,10 +64,11 @@ export function Pricing() {
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <Reveal className="max-w-2xl">
           <h2 className="text-3xl font-extrabold tracking-tight text-balance sm:text-4xl">
-            Simple Pricing. No Confusion.
+            Simple Pricing. Choose What You Need.
           </h2>
           <p className="mt-3 text-base text-muted-foreground">
-            Start with a sample, choose what you need, and get your notes directly on WhatsApp.
+            Check the free Unit 1 demo of any RGPV subject first, then pick the package you need —
+            everything is handled on WhatsApp.
           </p>
         </Reveal>
 

@@ -1,10 +1,18 @@
 import { useState } from "react";
-import { ArrowLeft, FileText, X } from "lucide-react";
-import { DEMO_NOTES, type DemoNote } from "@/data/studyforge";
+import { ArrowLeft, X } from "lucide-react";
+import { RGPV_DEMO_NOTES, demoRequestMessage, type DemoNote } from "@/data/studyforge";
 import { NotePreview } from "./NotePreview";
 import { StatusBadge } from "./StatusBadge";
 import { WhatsAppCta } from "./WhatsAppCta";
 import { Reveal } from "./Reveal";
+
+function Tag({ children }: { children: React.ReactNode }) {
+  return (
+    <span className="inline-flex rounded-full border border-border bg-secondary px-2.5 py-1 text-[0.65rem] font-bold tracking-wide text-muted-foreground uppercase">
+      {children}
+    </span>
+  );
+}
 
 export function DemoNotes() {
   const [openNote, setOpenNote] = useState<DemoNote | null>(null);
@@ -14,16 +22,17 @@ export function DemoNotes() {
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <Reveal className="max-w-2xl">
           <h2 className="text-3xl font-extrabold tracking-tight text-balance sm:text-4xl">
-            See the Quality Before You Buy 👀
+            RGPV Notes — See the Quality First 👀
           </h2>
           <p className="mt-3 text-base text-muted-foreground">
-            Free samples, no signup. Check the notes yourself — then WhatsApp us for the rest.
+            Want to see the quality first? Get a free Unit 1 demo directly on WhatsApp — no signup,
+            no forms.
           </p>
         </Reveal>
 
         {/* Mobile: horizontal swipe cards. Desktop: grid. */}
         <div className="no-scrollbar mt-10 -mx-4 flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-4 sm:mx-0 sm:grid sm:grid-cols-2 sm:overflow-visible sm:px-0 lg:grid-cols-3">
-          {DEMO_NOTES.map((note, i) => (
+          {RGPV_DEMO_NOTES.map((note, i) => (
             <Reveal
               key={note.id}
               delay={i * 50}
@@ -51,13 +60,35 @@ export function DemoNotes() {
                     </div>
                     <StatusBadge status={note.status} />
                   </div>
-                  <button
-                    type="button"
-                    onClick={() => setOpenNote(note)}
-                    className="mt-4 inline-flex h-11 w-full items-center justify-center rounded-2xl border border-border bg-secondary text-sm font-semibold transition-colors hover:border-primary/40 hover:bg-accent"
-                  >
-                    View Demo
-                  </button>
+
+                  <div className="mt-3 flex flex-wrap gap-1.5">
+                    <Tag>RGPV</Tag>
+                    {note.units ? <Tag>{note.units} Units</Tag> : null}
+                    <Tag>Handwritten</Tag>
+                    <Tag>Exam Ready</Tag>
+                  </div>
+
+                  <p className="mt-3 text-[0.7rem] font-bold tracking-wide text-whatsapp uppercase">
+                    Free Unit 1 Demo
+                  </p>
+
+                  <div className="mt-4 space-y-2">
+                    <WhatsAppCta
+                      variant="whatsapp"
+                      className="w-full"
+                      message={demoRequestMessage(note.subject)}
+                      ariaLabel={`Get free Unit 1 demo for ${note.subject} on WhatsApp`}
+                    >
+                      📲 Get Free Demo on WhatsApp
+                    </WhatsAppCta>
+                    <button
+                      type="button"
+                      onClick={() => setOpenNote(note)}
+                      className="inline-flex h-11 w-full items-center justify-center rounded-2xl border border-border bg-secondary text-sm font-semibold transition-colors hover:border-primary/40 hover:bg-accent"
+                    >
+                      Preview Quality
+                    </button>
+                  </div>
                 </div>
               </article>
             </Reveal>
@@ -75,7 +106,7 @@ function DemoModal({ note, onClose }: { note: DemoNote; onClose: () => void }) {
     <div
       role="dialog"
       aria-modal="true"
-      aria-label={`${note.subject} — ${note.topic} demo`}
+      aria-label={`${note.subject} — ${note.topic} preview`}
       className="fixed inset-0 z-[60] flex items-end justify-center bg-ink/70 p-0 backdrop-blur-sm duration-200 animate-in fade-in sm:items-center sm:p-6"
       onClick={onClose}
     >
@@ -94,7 +125,7 @@ function DemoModal({ note, onClose }: { note: DemoNote; onClose: () => void }) {
           <button
             type="button"
             onClick={onClose}
-            aria-label="Close demo preview"
+            aria-label="Close preview"
             className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-border bg-card"
           >
             <X className="h-4 w-4" />
@@ -119,6 +150,12 @@ function DemoModal({ note, onClose }: { note: DemoNote; onClose: () => void }) {
               {note.subject}
             </p>
             <h3 className="mt-1 text-2xl font-extrabold tracking-tight">{note.topic}</h3>
+            <div className="mt-3 flex flex-wrap gap-1.5">
+              <Tag>RGPV</Tag>
+              {note.units ? <Tag>{note.units} Units</Tag> : null}
+              <Tag>Handwritten</Tag>
+              <Tag>Exam Ready</Tag>
+            </div>
             <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{note.description}</p>
 
             <ul className="mt-5 space-y-2">
@@ -133,25 +170,20 @@ function DemoModal({ note, onClose }: { note: DemoNote; onClose: () => void }) {
             </ul>
 
             <div className="mt-auto space-y-3 pt-6">
-              {note.pdf ? (
-                <a
-                  href={note.pdf}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="inline-flex h-12 w-full items-center justify-center gap-2 rounded-2xl border border-primary/40 bg-primary-soft/60 text-sm font-semibold text-primary transition-colors hover:bg-primary-soft"
-                >
-                  <FileText className="h-4 w-4" /> Open Full Sample PDF (Free)
-                </a>
-              ) : null}
               <WhatsAppCta
                 size="lg"
+                variant="whatsapp"
                 className="w-full"
-                details={{ subject: note.subject, topic: note.topic }}
+                message={demoRequestMessage(note.subject)}
+                ariaLabel={`Get free Unit 1 demo for ${note.subject} on WhatsApp`}
               >
-                📲 Want the Complete Notes?
+                📲 Get Free Unit 1 Demo on WhatsApp
               </WhatsAppCta>
+              <p className="text-xs text-muted-foreground">
+                We send the Unit 1 demo personally on WhatsApp. Complete notes start from ₹49 per
+                unit.
+              </p>
             </div>
-
           </div>
         </div>
       </div>

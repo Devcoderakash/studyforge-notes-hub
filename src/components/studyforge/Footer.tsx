@@ -3,7 +3,7 @@ import { Logo } from "./Logo";
 
 const links = [
   { label: "Home", href: "#home" },
-  { label: "Demo Notes", href: "#demo-notes" },
+  { label: "RGPV Notes", href: "#demo-notes" },
   { label: "Subjects", href: "#subjects" },
   { label: "Request Notes", href: "#how-it-works" },
   { label: "FAQ", href: "#faq" },
