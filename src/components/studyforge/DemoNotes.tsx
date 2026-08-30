@@ -132,7 +132,17 @@ function DemoModal({ note, onClose }: { note: DemoNote; onClose: () => void }) {
               ))}
             </ul>
 
-            <div className="mt-auto pt-6">
+            <div className="mt-auto space-y-3 pt-6">
+              {note.pdf ? (
+                <a
+                  href={note.pdf}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex h-12 w-full items-center justify-center gap-2 rounded-2xl border border-primary/40 bg-primary-soft/60 text-sm font-semibold text-primary transition-colors hover:bg-primary-soft"
+                >
+                  <FileText className="h-4 w-4" /> Open Full Sample PDF (Free)
+                </a>
+              ) : null}
               <WhatsAppCta
                 size="lg"
                 className="w-full"
@@ -141,6 +151,7 @@ function DemoModal({ note, onClose }: { note: DemoNote; onClose: () => void }) {
                 📲 Want the Complete Notes?
               </WhatsAppCta>
             </div>
+
           </div>
         </div>
       </div>
