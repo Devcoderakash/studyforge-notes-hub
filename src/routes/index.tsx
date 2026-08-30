@@ -16,9 +16,9 @@ import { FinalCta } from "@/components/studyforge/FinalCta";
 import { Footer } from "@/components/studyforge/Footer";
 import { WhatsAppFloat } from "@/components/studyforge/WhatsAppFloat";
 
-const TITLE = "StudyForge — Handwritten, Easy & Exam-Ready Notes";
+const TITLE = "StudyForge — RGPV Handwritten & Exam-Ready Notes";
 const DESCRIPTION =
-  "StudyForge provides easy-language handwritten and exam-ready study notes for B.Tech students, plus Python, C/C++ and custom notes on request.";
+  "StudyForge provides handwritten, easy-language and exam-ready RGPV notes, plus paid Python, C/C++ and custom study notes.";
 
 export const Route = createFileRoute("/")({
   head: () => ({
