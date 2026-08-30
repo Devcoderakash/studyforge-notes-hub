@@ -200,12 +200,32 @@ export type DemoNote = {
   description: string;
   /** Note preview mock content — replace `image` later with a real note scan URL. */
   image?: string;
+  /** Optional full sample PDF that students can open for free. */
+  pdf?: string;
   accent: "violet" | "lavender" | "ink";
   points: string[];
   formula?: string;
 };
 
 export const DEMO_NOTES: DemoNote[] = [
+  {
+    id: "physics-unit-1-quantum",
+    subject: "Engineering Physics",
+    topic: "Unit 1 — Wave Nature of Particles & Schrödinger Equation",
+    status: "Demo Available",
+    description:
+      "Full Unit 1 sample: classical vs quantum physics, de Broglie waves, Heisenberg uncertainty, wave function and the Schrödinger equation — with clean diagrams, boxed formulas and key takeaways on every page.",
+    image: physicsUnit1Page1.url,
+    pdf: physicsUnit1Pdf.url,
+    accent: "violet",
+    points: [
+      "11-page complete unit sample (free)",
+      "Classical vs Quantum comparison tables",
+      "de Broglie, Heisenberg & Schrödinger derivations",
+      "Diagrams + boxed formulas + key takeaways",
+    ],
+    formula: "λ = h / p",
+  },
   {
     id: "physics-wave-optics",
     subject: "Engineering Physics",
@@ -217,6 +237,7 @@ export const DEMO_NOTES: DemoNote[] = [
     points: ["Young's double slit — full setup", "Fringe width derivation", "Diagram + labelled rays"],
     formula: "β = λD / d",
   },
+
   {
     id: "maths-differential-equations",
     subject: "Mathematics",
