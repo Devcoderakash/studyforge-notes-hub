@@ -1,9 +1,11 @@
 import type { ReactNode } from "react";
 import { cn } from "@/lib/utils";
-import { whatsappLink } from "@/data/studyforge";
+import { whatsappLink, whatsappMessageLink } from "@/data/studyforge";
 
 type Props = {
   children: ReactNode;
+  /** Full prefilled WhatsApp message; takes priority over `details`. */
+  message?: string;
   details?: { semester?: string; subject?: string; topic?: string };
   variant?: "primary" | "whatsapp" | "outline" | "ink";
   size?: "sm" | "md" | "lg";

@@ -32,12 +32,130 @@ Topic: ${details.topic ?? ""}`
   return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
 }
 
+/** Build a WhatsApp link from a plain prefilled message. */
+export function whatsappMessageLink(message: string) {
+  return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+}
+
 export const NAV_LINKS = [
   { label: "Home", href: "#home" },
   { label: "Demo Notes", href: "#demo-notes" },
   { label: "Subjects", href: "#subjects" },
+  { label: "Pricing", href: "#pricing" },
   { label: "How It Works", href: "#how-it-works" },
   { label: "FAQ", href: "#faq" },
+];
+
+export type PriceCard = {
+  id: string;
+  name: string;
+  price: string;
+  priceNote?: string;
+  description: string;
+  cta: string;
+  message: string;
+  featured?: boolean;
+  badge?: string;
+  points?: string[];
+};
+
+export const FIRST_YEAR_PLANS: PriceCard[] = [
+  {
+    id: "unit",
+    name: "Individual Unit",
+    price: "₹49",
+    description: "Get notes for a single unit.",
+    cta: "Get on WhatsApp",
+    message: `Hi StudyForge! I want to get Individual Unit Notes (₹49).
+
+Subject:
+Unit:`,
+    points: ["One full unit", "Topic-by-topic notes", "Handwritten & easy language"],
+  },
+  {
+    id: "subject",
+    name: "Full Subject Package",
+    price: "₹179",
+    description: "Complete 5-unit subject notes.",
+    cta: "Get on WhatsApp",
+    message: `Hi StudyForge! I want the Full Subject Notes (₹179).
+
+Subject:`,
+    points: ["All 5 units", "Exam-focused material", "Important questions & diagrams"],
+  },
+  {
+    id: "first-year",
+    name: "Complete 1st Year Package",
+    price: "₹499",
+    priceNote: "Launch / Student Price",
+    badge: "BEST VALUE",
+    featured: true,
+    description: "Everything a 1st-year B.Tech student needs, in one go.",
+    cta: "Get Complete 1st Year Notes",
+    message: "Hi StudyForge! I want the Complete 1st Year Notes Package (₹499).",
+    points: [
+      "5 common 1st-year subjects",
+      "Complete subject-wise notes",
+      "Exam-focused material",
+      "Handwritten notes",
+      "Easy-language explanations",
+    ],
+  },
+];
+
+export const PROGRAMMING_PLANS: PriceCard[] = [
+  {
+    id: "python",
+    name: "Python Notes",
+    price: "₹79+",
+    description: "Python basics to practical concepts, with code and output.",
+    cta: "Get on WhatsApp",
+    message: "Hi StudyForge! I want Python Notes (₹79+).",
+  },
+  {
+    id: "c-cpp",
+    name: "C / C++ Notes",
+    price: "₹79+",
+    description: "C and C++ fundamentals, OOP and exam-style programs.",
+    cta: "Get on WhatsApp",
+    message: "Hi StudyForge! I want C/C++ Notes (₹79+).",
+  },
+  {
+    id: "dev-pack",
+    name: "Developer Starter Pack",
+    price: "₹299",
+    description: "Beginner-friendly programming and development study material.",
+    cta: "Get on WhatsApp",
+    message: "Hi StudyForge! I want the Developer Starter Pack (₹299).",
+  },
+];
+
+export const CUSTOM_NOTES = {
+  heading: "Need Something Specific?",
+  description:
+    "Need notes for a specific topic, unit, subject or syllabus? Tell us what you need and we'll create it for you.",
+  price: "₹29+",
+  priceLabel: "Starting from",
+  cta: "Request Custom Notes",
+  message: `Hi StudyForge! I need custom notes.
+
+Subject:
+Unit:
+Topic(s):`,
+};
+
+export const OTHER_TECH_REQUEST = {
+  text: "Need notes for another programming language, framework, AI, ML, Cyber Security or technical topic?",
+  cta: "Request on WhatsApp",
+  message: `Hi StudyForge! I want notes for another topic/technology.
+
+Topic/Technology:`,
+};
+
+export const COMING_SOON_YEARS = [
+  { label: "2nd Year", status: "Coming Soon" },
+  { label: "3rd Year", status: "Coming Soon" },
+  { label: "4th Year", status: "Coming Soon" },
 ];
 
 export type SubjectStatus = "Demo Available" | "Available" | "Coming Soon" | "Request";
