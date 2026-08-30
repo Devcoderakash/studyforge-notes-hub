@@ -84,10 +84,12 @@ export function Hero() {
                 href="#demo-notes"
                 className="inline-flex h-14 w-full items-center justify-center gap-2 rounded-2xl border border-border bg-card px-7 text-base font-semibold shadow-soft transition-all hover:border-primary/40 hover:bg-accent sm:w-auto"
               >
-                👀 View Demo Notes
+                👀 Explore RGPV Notes
               </a>
             </div>
-            <p className="mt-4 text-sm text-muted-foreground">{BRAND.focusNote}</p>
+            <p className="mt-4 text-sm text-muted-foreground">
+              Free Unit 1 demo for RGPV subjects — sent on WhatsApp. {BRAND.focusNote}.
+            </p>
           </Reveal>
         </div>
 
