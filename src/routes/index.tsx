@@ -6,6 +6,8 @@ import { Problem } from "@/components/studyforge/Problem";
 import { Solution } from "@/components/studyforge/Solution";
 import { Subjects } from "@/components/studyforge/Subjects";
 import { DemoNotes } from "@/components/studyforge/DemoNotes";
+import { Pricing } from "@/components/studyforge/Pricing";
+import { Programming } from "@/components/studyforge/Programming";
 import { RequestAnything } from "@/components/studyforge/RequestAnything";
 import { HowItWorks } from "@/components/studyforge/HowItWorks";
 import { Trust } from "@/components/studyforge/Trust";
@@ -14,9 +16,9 @@ import { FinalCta } from "@/components/studyforge/FinalCta";
 import { Footer } from "@/components/studyforge/Footer";
 import { WhatsAppFloat } from "@/components/studyforge/WhatsAppFloat";
 
-const TITLE = "StudyForge — Simple Notes. Smart Guidance.";
+const TITLE = "StudyForge — Handwritten, Easy & Exam-Ready Notes";
 const DESCRIPTION =
-  "Handwritten, easy-to-understand and exam-ready notes for college students. Get subject notes, programming notes and custom study material through StudyForge.";
+  "StudyForge provides easy-language handwritten and exam-ready study notes for B.Tech students, plus Python, C/C++ and custom notes on request.";
 
 export const Route = createFileRoute("/")({
   head: () => ({
