@@ -60,6 +60,7 @@ export type PriceCard = {
   name: string;
   price: string;
   priceNote?: string;
+  originalPrice?: string;
   description: string;
   cta: string;
   message: string;
@@ -95,13 +96,14 @@ Subject:`,
   {
     id: "first-year",
     name: "Complete 1st Year Package",
-    price: "₹499",
-    priceNote: "Launch / Student Price",
+    price: "₹399",
+    originalPrice: "₹499",
+    priceNote: "Launch Price",
     badge: "BEST VALUE",
     featured: true,
     description: "Everything a 1st-year B.Tech student needs, in one go.",
     cta: "Get Complete 1st Year Notes",
-    message: "Hi StudyForge! I want the Complete 1st Year Notes Package (₹499).",
+    message: "Hi StudyForge! I want the Complete 1st Year Notes Package (Launch Price ₹399, regular ₹499).",
     points: [
       "5 common 1st-year subjects",
       "Complete subject-wise notes",
@@ -163,13 +165,49 @@ Topic/Technology:
 Requirement:`,
 };
 
-export const COMING_SOON_YEARS = [
-  { label: "2nd Year", status: "Coming Soon" },
-  { label: "3rd Year", status: "Coming Soon" },
-  { label: "4th Year", status: "Coming Soon" },
+export const YEAR_AVAILABILITY = [
+  {
+    label: "1st Year",
+    status: "Notes Available" as const,
+    note: "Our main launch collection — browse subjects below.",
+    cta: "Explore Subjects",
+    href: "#subjects",
+  },
+  {
+    label: "2nd Year",
+    status: "Notes Available" as const,
+    note: "Tell us your subject and requirement on WhatsApp.",
+    cta: "Ask on WhatsApp",
+    message: `Hi StudyForge! 👋
+I need notes for 2nd Year.
+Please share the available options.`,
+  },
+  {
+    label: "3rd Year",
+    status: "Notes Available" as const,
+    note: "Tell us your subject and requirement on WhatsApp.",
+    cta: "Ask on WhatsApp",
+    message: `Hi StudyForge! 👋
+I need notes for 3rd Year.
+Please share the available options.`,
+  },
+  {
+    label: "4th Year",
+    status: "Notes Available" as const,
+    note: "Tell us your subject and requirement on WhatsApp.",
+    cta: "Ask on WhatsApp",
+    message: `Hi StudyForge! 👋
+I need notes for 4th Year.
+Please share the available options.`,
+  },
 ];
 
-export type SubjectStatus = "Demo Available" | "Available" | "Coming Soon" | "Request";
+export type SubjectStatus =
+  | "Demo Available"
+  | "Available"
+  | "Coming Soon"
+  | "Request"
+  | "Notes Available";
 
 export type Subject = { code: string; name: string; status: SubjectStatus };
 
