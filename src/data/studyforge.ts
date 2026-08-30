@@ -40,6 +40,13 @@ export function whatsappMessageLink(message: string) {
   return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
 }
 
+/** Free Unit 1 demo request — RGPV academic subjects only. */
+export function demoRequestMessage(subject: string) {
+  return `Hi StudyForge! 👋
+I want the free Unit 1 demo for ${subject}.
+Please send me the demo notes.`;
+}
+
 export const NAV_LINKS = [
   { label: "Home", href: "#home" },
   { label: "Demo Notes", href: "#demo-notes" },
@@ -148,11 +155,13 @@ Topic(s):`,
 };
 
 export const OTHER_TECH_REQUEST = {
-  text: "Need notes for another programming language, framework, AI, ML, Cyber Security or technical topic?",
+  text: "Machine Learning, AI, Cyber Security, Django, Java and other technical notes — available on request (paid).",
+  priceLabel: "Available on Request",
   cta: "Request on WhatsApp",
-  message: `Hi StudyForge! I want notes for another topic/technology.
-
-Topic/Technology:`,
+  message: `Hi StudyForge! 👋
+I need notes for:
+Topic/Technology:
+Requirement:`,
 };
 
 export const COMING_SOON_YEARS = [
