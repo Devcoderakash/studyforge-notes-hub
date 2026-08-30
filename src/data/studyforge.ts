@@ -48,7 +48,7 @@ Please send me the demo notes.`;
 
 export const NAV_LINKS = [
   { label: "Home", href: "#home" },
-  { label: "Demo Notes", href: "#demo-notes" },
+  { label: "RGPV Notes", href: "#demo-notes" },
   { label: "Subjects", href: "#subjects" },
   { label: "Pricing", href: "#pricing" },
   { label: "How It Works", href: "#how-it-works" },
