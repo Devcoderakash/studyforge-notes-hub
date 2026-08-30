@@ -30,6 +30,7 @@ const sizes = {
 
 export function WhatsAppCta({
   children,
+  message,
   details,
   variant = "primary",
   size = "md",
@@ -38,7 +39,7 @@ export function WhatsAppCta({
 }: Props) {
   return (
     <a
-      href={whatsappLink(details)}
+      href={message ? whatsappMessageLink(message) : whatsappLink(details)}
       target="_blank"
       rel="noopener noreferrer"
       aria-label={ariaLabel}
