@@ -1,4 +1,4 @@
-import { REQUEST_TOPICS } from "@/data/studyforge";
+import { CUSTOM_NOTES, REQUEST_TOPICS } from "@/data/studyforge";
 import { WhatsAppCta } from "./WhatsAppCta";
 import { Reveal } from "./Reveal";
 
