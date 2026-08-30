@@ -212,8 +212,10 @@ export type DemoNote = {
   description: string;
   /** Note preview mock content — replace `image` later with a real note scan URL. */
   image?: string;
-  /** Optional full sample PDF that students can open for free. */
-  pdf?: string;
+  /** "rgpv" = academic subject with a free Unit 1 demo. "tech" = paid, no free demo. */
+  category: "rgpv" | "tech";
+  /** Unit count shown on RGPV subject cards. */
+  units?: number;
   accent: "violet" | "lavender" | "ink";
   points: string[];
   formula?: string;
