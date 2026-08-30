@@ -14,10 +14,10 @@ export function DemoNotes() {
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <Reveal className="max-w-2xl">
           <h2 className="text-3xl font-extrabold tracking-tight text-balance sm:text-4xl">
-            See Before You Get It. 👀
+            See the Quality Before You Buy 👀
           </h2>
           <p className="mt-3 text-base text-muted-foreground">
-            Check the notes yourself. Like what you see? Just contact us.
+            Free samples, no signup. Check the notes yourself — then WhatsApp us for the rest.
           </p>
         </Reveal>
 

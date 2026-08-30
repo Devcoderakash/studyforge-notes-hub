@@ -1,9 +1,11 @@
 import type { ReactNode } from "react";
 import { cn } from "@/lib/utils";
-import { whatsappLink } from "@/data/studyforge";
+import { whatsappLink, whatsappMessageLink } from "@/data/studyforge";
 
 type Props = {
   children: ReactNode;
+  /** Full prefilled WhatsApp message; takes priority over `details`. */
+  message?: string;
   details?: { semester?: string; subject?: string; topic?: string };
   variant?: "primary" | "whatsapp" | "outline" | "ink";
   size?: "sm" | "md" | "lg";
@@ -28,6 +30,7 @@ const sizes = {
 
 export function WhatsAppCta({
   children,
+  message,
   details,
   variant = "primary",
   size = "md",
@@ -36,7 +39,7 @@ export function WhatsAppCta({
 }: Props) {
   return (
     <a
-      href={whatsappLink(details)}
+      href={message ? whatsappMessageLink(message) : whatsappLink(details)}
       target="_blank"
       rel="noopener noreferrer"
       aria-label={ariaLabel}

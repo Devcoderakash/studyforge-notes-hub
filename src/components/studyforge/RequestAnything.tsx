@@ -1,4 +1,4 @@
-import { REQUEST_TOPICS } from "@/data/studyforge";
+import { CUSTOM_NOTES, REQUEST_TOPICS } from "@/data/studyforge";
 import { WhatsAppCta } from "./WhatsAppCta";
 import { Reveal } from "./Reveal";
 
@@ -20,7 +20,9 @@ export function RequestAnything() {
                 Just ask.
               </p>
               <p className="mt-4 max-w-xl text-sm leading-relaxed text-ink-foreground/70 sm:text-base">
-                Send us the subject, topic, unit or programming language you're looking for.
+                A specific topic, a single unit, a complete subject, a programming language, a
+                technical topic, a 2nd/3rd/4th-year subject, your own syllabus or exam-focused
+                notes — jo chahiye, bata do.
               </p>
             </Reveal>
 
@@ -37,9 +39,12 @@ export function RequestAnything() {
             </Reveal>
 
             <Reveal delay={140}>
-              <WhatsAppCta size="lg" className="mt-9 w-full sm:w-auto">
-                📲 Request Custom Notes
+              <WhatsAppCta message={CUSTOM_NOTES.message} size="lg" className="mt-9 w-full sm:w-auto">
+                📲 Request on WhatsApp
               </WhatsAppCta>
+              <p className="mt-3 text-xs text-ink-foreground/60">
+                Custom notes start from {CUSTOM_NOTES.price}.
+              </p>
             </Reveal>
           </div>
         </div>
