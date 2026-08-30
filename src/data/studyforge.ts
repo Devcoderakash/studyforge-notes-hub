@@ -85,10 +85,12 @@ Unit:`,
   {
     id: "subject",
     name: "Full Subject Package",
-    price: "₹179",
+    price: "₹149",
+    originalPrice: "₹179",
+    priceNote: "Launch Price",
     description: "Complete 5-unit subject notes.",
     cta: "Get on WhatsApp",
-    message: `Hi StudyForge! I want the Full Subject Notes (₹179).
+    message: `Hi StudyForge! I want the Full Subject Notes (Launch Price ₹149, regular ₹179).
 
 Subject:`,
     points: ["All 5 units", "Exam-focused material", "Important questions & diagrams"],
@@ -209,34 +211,61 @@ export type SubjectStatus =
   | "Request"
   | "Notes Available";
 
-export type Subject = { code: string; name: string; status: SubjectStatus };
+export type Subject = { code: string; name: string; unit: string; status: SubjectStatus };
 
 export const SEMESTERS: { id: string; label: string; subjects: Subject[] }[] = [
   {
     id: "sem-1",
     label: "I SEM",
     subjects: [
-      { code: "BT-101", name: "Engineering Chemistry", status: "Available" },
-      { code: "BT-202", name: "Mathematics-II", status: "Demo Available" },
-      { code: "BT-103", name: "English for Communication", status: "Available" },
-      { code: "BT-104", name: "Basic Electrical & Electronics Engineering", status: "Coming Soon" },
-      { code: "BT-105", name: "Engineering Graphics", status: "Coming Soon" },
-      { code: "BT-106", name: "Manufacturing Practices", status: "Request" },
-      { code: "BT-107", name: "Evaluation of Internship-I", status: "Request" },
-      { code: "BT-108", name: "Rural Outreach", status: "Request" },
+      {
+        code: "BT-101",
+        name: "Engineering Chemistry",
+        unit: "Unit I — Water: Analysis, Treatments & Industrial Applications",
+        status: "Demo Available",
+      },
+      {
+        code: "BT-103",
+        name: "English for Communication",
+        unit: "Unit I — English for Communication",
+        status: "Demo Available",
+      },
+      {
+        code: "BT-104",
+        name: "Basic Electrical & Electronics Engineering",
+        unit: "Unit I — D.C. Circuits: Fundamentals",
+        status: "Demo Available",
+      },
     ],
   },
   {
     id: "sem-2",
     label: "II SEM",
     subjects: [
-      { code: "BT-201", name: "Engineering Physics", status: "Demo Available" },
-      { code: "BT-102", name: "Mathematics-I", status: "Available" },
-      { code: "BT-203", name: "Basic Mechanical Engineering", status: "Coming Soon" },
-      { code: "BT-204", name: "Basic Civil Engineering & Mechanics", status: "Coming Soon" },
-      { code: "BT-205", name: "Basic Computer Engineering", status: "Demo Available" },
-      { code: "BT-206", name: "Language Lab & Seminars", status: "Request" },
-      { code: "BT-107", name: "Evaluation of Internship-I", status: "Request" },
+      {
+        code: "BT-201",
+        name: "Engineering Physics",
+        unit: "Module 1 — Wave Nature of Particles & Schrödinger Equation",
+        status: "Demo Available",
+      },
+      {
+        code: "BT-203",
+        name: "Basic Mechanical Engineering",
+        unit: "Unit I — Engineering Materials",
+        status: "Demo Available",
+      },
+      {
+        code: "BT-204",
+        name: "Basic Civil Engineering & Mechanics",
+        unit: "Unit I — Building Materials: Introduction",
+        status: "Demo Available",
+      },
+      {
+        code: "BT-205",
+        name: "Basic Computer Engineering",
+        unit: "Unit I — Computer Fundamentals",
+        status: "Demo Available",
+      },
     ],
   },
 ];
@@ -262,12 +291,12 @@ export const DEMO_NOTES: DemoNote[] = [
   {
     id: "physics-unit-1-quantum",
     subject: "Engineering Physics",
-    topic: "Unit 1 — Wave Nature of Particles & Schrödinger Equation",
+    topic: "Module 1 — Wave Nature of Particles & Schrödinger Equation",
     status: "Demo Available",
     category: "rgpv",
     units: 5,
     description:
-      "Unit 1 covers classical vs quantum physics, de Broglie waves, Heisenberg uncertainty, wave function and the Schrödinger equation — with clean diagrams, boxed formulas and key takeaways on every page.",
+      "Module 1 covers classical vs quantum physics, de Broglie waves, Heisenberg uncertainty, wave function and the Schrödinger equation — with clean diagrams, boxed formulas and key takeaways on every page.",
     image: physicsUnit1Page1.url,
     accent: "violet",
     points: [
@@ -278,56 +307,79 @@ export const DEMO_NOTES: DemoNote[] = [
     formula: "λ = h / p",
   },
   {
-    id: "physics-wave-optics",
-    subject: "Engineering Physics",
-    topic: "Wave Optics",
-    status: "Demo Available",
-    category: "rgpv",
-    units: 5,
-    description:
-      "Interference, diffraction and polarization explained with clean diagrams, derivations and the questions that actually repeat in exams.",
-    accent: "violet",
-    points: ["Young's double slit — full setup", "Fringe width derivation", "Diagram + labelled rays"],
-    formula: "β = λD / d",
-  },
-  {
-    id: "maths-differential-equations",
-    subject: "Mathematics",
-    topic: "Differential Equations",
-    status: "Demo Available",
-    category: "rgpv",
-    units: 5,
-    description:
-      "Order, degree, variable separable, linear and exact equations — with a solved example after every single rule.",
-    accent: "lavender",
-    points: ["Type identification trick", "Integrating factor shortcut", "10 solved examples"],
-    formula: "dy/dx + Py = Q",
-  },
-  {
-    id: "bce-number-system",
-    subject: "Basic Computer Engineering",
-    topic: "Number System",
-    status: "Demo Available",
-    category: "rgpv",
-    units: 5,
-    description:
-      "Binary, octal, hexadecimal conversions and complements — step-by-step, in the simplest language possible.",
-    accent: "ink",
-    points: ["Conversion table", "1's & 2's complement", "Exam-style numericals"],
-    formula: "(1011)₂ = (11)₁₀",
-  },
-  {
-    id: "chemistry-water-tech",
+    id: "chemistry-unit-1-water",
     subject: "Engineering Chemistry",
-    topic: "Water Technology & Analysis",
-    status: "Available",
+    topic: "Unit I — Water: Analysis, Treatments & Industrial Applications",
+    status: "Demo Available",
     category: "rgpv",
     units: 5,
     description:
-      "Hardness, softening methods, numericals and treatment processes written the way examiners expect the answer.",
+      "Hardness of water, analysis methods, softening and treatment processes plus industrial applications — written the way examiners expect the answer, with solved numericals.",
     accent: "lavender",
     points: ["Hardness numericals solved", "Softening methods compared", "Diagram-based answers"],
     formula: "1 ppm = 1 mg/L",
+  },
+  {
+    id: "english-unit-1",
+    subject: "English for Communication",
+    topic: "Unit I — English for Communication",
+    status: "Demo Available",
+    category: "rgpv",
+    units: 5,
+    description:
+      "Communication process, types and barriers, plus grammar and vocabulary basics — short definitions, examples and exam-ready answers.",
+    accent: "ink",
+    points: ["Communication process diagram", "Barriers with examples", "Important questions"],
+  },
+  {
+    id: "beee-unit-1-dc",
+    subject: "Basic Electrical & Electronics Engineering",
+    topic: "Unit I — D.C. Circuits: Fundamentals",
+    status: "Demo Available",
+    category: "rgpv",
+    units: 5,
+    description:
+      "Ohm's law, series–parallel networks, KCL/KVL and network reduction — step-by-step solved circuits with clean labelled diagrams.",
+    accent: "violet",
+    points: ["KCL & KVL made simple", "Series–parallel reduction steps", "Solved numericals"],
+    formula: "V = I × R",
+  },
+  {
+    id: "bme-unit-1-materials",
+    subject: "Basic Mechanical Engineering",
+    topic: "Unit I — Engineering Materials",
+    status: "Demo Available",
+    category: "rgpv",
+    units: 5,
+    description:
+      "Classification and properties of engineering materials, ferrous and non-ferrous metals, alloys and composites — compact tables and comparisons.",
+    accent: "lavender",
+    points: ["Material classification chart", "Properties comparison tables", "Exam-style questions"],
+  },
+  {
+    id: "bcem-unit-1-building-materials",
+    subject: "Basic Civil Engineering & Mechanics",
+    topic: "Unit I — Building Materials: Introduction",
+    status: "Demo Available",
+    category: "rgpv",
+    units: 5,
+    description:
+      "Introduction to building materials — bricks, stones, cement, concrete and timber, with uses, properties and tests in simple language.",
+    accent: "ink",
+    points: ["Material-wise properties", "Uses & tests summarised", "Important questions"],
+  },
+  {
+    id: "bce-unit-1-computer-fundamentals",
+    subject: "Basic Computer Engineering",
+    topic: "Unit I — Computer Fundamentals",
+    status: "Demo Available",
+    category: "rgpv",
+    units: 5,
+    description:
+      "Computer organisation, hardware and software, memory, number systems and basic operations — explained in the simplest language possible.",
+    accent: "violet",
+    points: ["Block diagram of a computer", "Number system conversions", "Exam-style numericals"],
+    formula: "(1011)₂ = (11)₁₀",
   },
   {
     id: "cpp-oop",
