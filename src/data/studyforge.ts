@@ -15,7 +15,7 @@ export const BRAND = {
 };
 
 /** Real number in international format (91 = India). */
-export const WHATSAPP_NUMBER = "917067558299";
+export const WHATSAPP_NUMBER = "917869461895";
 
 const BASE_MESSAGE = `Hi StudyForge! 👋 I want to check the available notes.
 
@@ -73,10 +73,12 @@ export const FIRST_YEAR_PLANS: PriceCard[] = [
   {
     id: "unit",
     name: "Individual Unit",
-    price: "₹49",
+    price: "₹29",
+    originalPrice: "₹49",
+    priceNote: "Launch Price",
     description: "Get notes for a single unit.",
     cta: "Get on WhatsApp",
-    message: `Hi StudyForge! I want to get Individual Unit Notes (₹49).
+    message: `Hi StudyForge! I want to get Individual Unit Notes (Launch Price ₹29, regular ₹49).
 
 Subject:
 Unit:`,
@@ -120,26 +122,32 @@ export const PROGRAMMING_PLANS: PriceCard[] = [
   {
     id: "python",
     name: "Python Notes",
-    price: "₹79+",
+    price: "₹69",
+    originalPrice: "₹79+",
+    priceNote: "Launch Price",
     description: "Python basics to practical concepts, with code and output.",
     cta: "Get on WhatsApp",
-    message: "Hi StudyForge! I want Python Notes (₹79+).",
+    message: "Hi StudyForge! I want Python Notes (Launch Price ₹69, regular ₹79+).",
   },
   {
     id: "c-cpp",
     name: "C / C++ Notes",
-    price: "₹79+",
+    price: "₹69",
+    originalPrice: "₹79+",
+    priceNote: "Launch Price",
     description: "C and C++ fundamentals, OOP and exam-style programs.",
     cta: "Get on WhatsApp",
-    message: "Hi StudyForge! I want C/C++ Notes (₹79+).",
+    message: "Hi StudyForge! I want C/C++ Notes (Launch Price ₹69, regular ₹79+).",
   },
   {
     id: "dev-pack",
     name: "Developer Starter Pack",
-    price: "₹299",
+    price: "₹149",
+    originalPrice: "₹299",
+    priceNote: "Launch Price",
     description: "Beginner-friendly programming and development study material.",
     cta: "Get on WhatsApp",
-    message: "Hi StudyForge! I want the Developer Starter Pack (₹299).",
+    message: "Hi StudyForge! I want the Developer Starter Pack (Launch Price ₹149, regular ₹299).",
   },
 ];
 
@@ -215,8 +223,8 @@ export type Subject = { code: string; name: string; unit: string; status: Subjec
 
 export const SEMESTERS: { id: string; label: string; subjects: Subject[] }[] = [
   {
-    id: "sem-1",
-    label: "I SEM",
+    id: "first-year",
+    label: "1st Year",
     subjects: [
       {
         code: "BT-101",
@@ -236,12 +244,6 @@ export const SEMESTERS: { id: string; label: string; subjects: Subject[] }[] = [
         unit: "Unit I — D.C. Circuits: Fundamentals",
         status: "Demo Available",
       },
-    ],
-  },
-  {
-    id: "sem-2",
-    label: "II SEM",
-    subjects: [
       {
         code: "BT-201",
         name: "Engineering Physics",

@@ -6,8 +6,9 @@ import { WhatsAppCta } from "./WhatsAppCta";
 import { Reveal } from "./Reveal";
 
 export function Subjects() {
-  const [active, setActive] = useState(SEMESTERS[1]!.id);
+  const [active, setActive] = useState(SEMESTERS[0]!.id);
   const semester = SEMESTERS.find((s) => s.id === active) ?? SEMESTERS[0]!;
+
 
   return (
     <section id="subjects" className="py-16 sm:py-24">
@@ -17,33 +18,36 @@ export function Subjects() {
             SISTec / RGPV — CSE
           </span>
           <h2 className="mt-4 text-3xl font-extrabold tracking-tight text-balance sm:text-4xl">
-            Starting with your semester.
+            1st Year Subjects — all in one place.
           </h2>
           <p className="mt-3 text-base text-muted-foreground">
             Focused first on the subjects our juniors actually study.
           </p>
         </Reveal>
 
-        <Reveal delay={80}>
-          <div className="mt-8 inline-flex rounded-2xl border border-border bg-card p-1 shadow-soft">
-            {SEMESTERS.map((sem) => (
-              <button
-                key={sem.id}
-                type="button"
-                onClick={() => setActive(sem.id)}
-                aria-pressed={active === sem.id}
-                className={cn(
-                  "rounded-xl px-6 py-2.5 text-sm font-semibold transition-all duration-200",
-                  active === sem.id
-                    ? "bg-gradient-primary text-primary-foreground shadow-soft"
-                    : "text-muted-foreground hover:text-foreground",
-                )}
-              >
-                {sem.label}
-              </button>
-            ))}
-          </div>
-        </Reveal>
+        {SEMESTERS.length > 1 ? (
+          <Reveal delay={80}>
+            <div className="mt-8 inline-flex rounded-2xl border border-border bg-card p-1 shadow-soft">
+              {SEMESTERS.map((sem) => (
+                <button
+                  key={sem.id}
+                  type="button"
+                  onClick={() => setActive(sem.id)}
+                  aria-pressed={active === sem.id}
+                  className={cn(
+                    "rounded-xl px-6 py-2.5 text-sm font-semibold transition-all duration-200",
+                    active === sem.id
+                      ? "bg-gradient-primary text-primary-foreground shadow-soft"
+                      : "text-muted-foreground hover:text-foreground",
+                  )}
+                >
+                  {sem.label}
+                </button>
+              ))}
+            </div>
+          </Reveal>
+        ) : null}
+
 
         <div className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {semester.subjects.map((subject, i) => {
