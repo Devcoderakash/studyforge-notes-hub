@@ -57,6 +57,9 @@ export function Subjects() {
                         {subject.code}
                       </p>
                       <h3 className="mt-1.5 text-sm leading-snug font-semibold">{subject.name}</h3>
+                      <p className="mt-1.5 text-xs leading-relaxed text-muted-foreground">
+                        {subject.unit}
+                      </p>
                     </div>
                     <StatusBadge status={subject.status} />
                   </div>
