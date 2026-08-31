@@ -90,19 +90,20 @@ export function Hero() {
 
             <a
               href="#pricing"
-              className="group mt-5 inline-flex w-full flex-col items-center gap-2.5 rounded-2xl border border-border bg-card/80 px-4 py-3 shadow-soft backdrop-blur-sm transition-all hover:border-primary/30 hover:bg-card hover:shadow-card sm:w-auto sm:flex-row sm:px-5 sm:py-2.5"
+              className="group mt-5 inline-flex w-full flex-col items-center gap-3 rounded-2xl border border-primary/20 bg-card/90 px-5 py-4 shadow-card backdrop-blur-sm transition-all hover:border-primary/40 hover:bg-card hover:shadow-glow sm:w-auto sm:flex-row sm:px-6 sm:py-3"
             >
-              <span className="bg-gradient-primary inline-flex shrink-0 rounded-full px-2.5 py-1 text-[0.6rem] font-bold tracking-wider text-primary-foreground uppercase">
+              <span className="bg-gradient-primary inline-flex shrink-0 rounded-full px-3 py-1.5 text-[0.65rem] font-bold tracking-wider text-primary-foreground uppercase shadow-soft">
                 Starting From
               </span>
-              <div className="flex flex-col items-center gap-0.5 sm:items-start">
-                <p className="flex items-baseline gap-1.5 text-sm font-semibold text-foreground">
+              <div className="flex flex-col items-center gap-1 sm:items-start">
+                <p className="flex items-baseline gap-2 text-base font-semibold text-foreground">
                   <span aria-hidden>📚</span>
                   Notes starting at just
-                  <span className="text-gradient text-lg font-extrabold tracking-tight">₹29+</span>
+                  <span className="text-gradient text-2xl font-extrabold tracking-tight sm:text-3xl">₹29+</span>
                 </p>
                 <p className="text-xs text-muted-foreground">RGPV • Programming • Custom Notes</p>
               </div>
+              <span className="hidden text-muted-foreground transition-transform group-hover:translate-x-0.5 sm:inline-block">→</span>
             </a>
 
             <p className="mt-4 text-sm text-muted-foreground">
