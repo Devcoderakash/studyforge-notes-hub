@@ -87,8 +87,26 @@ export function Hero() {
                 👀 Explore RGPV Notes
               </a>
             </div>
+
+            <a
+              href="#pricing"
+              className="group mt-5 inline-flex w-full flex-col items-center gap-2.5 rounded-2xl border border-border bg-card/80 px-4 py-3 shadow-soft backdrop-blur-sm transition-all hover:border-primary/30 hover:bg-card hover:shadow-card sm:w-auto sm:flex-row sm:px-5 sm:py-2.5"
+            >
+              <span className="bg-gradient-primary inline-flex shrink-0 rounded-full px-2.5 py-1 text-[0.6rem] font-bold tracking-wider text-primary-foreground uppercase">
+                Starting From
+              </span>
+              <div className="flex flex-col items-center gap-0.5 sm:items-start">
+                <p className="flex items-baseline gap-1.5 text-sm font-semibold text-foreground">
+                  <span aria-hidden>📚</span>
+                  Notes starting at just
+                  <span className="text-gradient text-lg font-extrabold tracking-tight">₹29+</span>
+                </p>
+                <p className="text-xs text-muted-foreground">RGPV • Programming • Custom Notes</p>
+              </div>
+            </a>
+
             <p className="mt-4 text-sm text-muted-foreground">
-              Free Unit 1 demo for RGPV subjects — sent on WhatsApp. {BRAND.focusNote}.
+              Notes starting from ₹29+ • Simple pricing • WhatsApp ordering
             </p>
           </Reveal>
         </div>
