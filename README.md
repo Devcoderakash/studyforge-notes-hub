@@ -1,1184 +1,193 @@
-# StudyForge Notes
+# StudyForge — Notes Hub & Academic Resource Platform
+
+> Simple Notes. Smart Guidance. Built by students, for students.  
+> An academic notes discovery and lead-generation portal designed specifically for university juniors (focused on SISTec / RGPV CSE curriculum) and programming learners.
+
+---
+
+## 1. Project Overview
+
+**StudyForge** (an **AURA_FORGE** initiative) is a high-performance web platform that bridges the gap between chaotic university syllabi and student exam preparation. Instead of forcing students to dig through 500-page unorganized PDFs and dead WhatsApp groups, StudyForge provides clear, handwritten, unit-by-unit study notes, exam-oriented derivations, solved numericals, and concise programming guides.
+
+The web application functions as an interactive preview and lead-generation engine that connects students directly to peer academic assistance via WhatsApp.
+
+---
+
+## 2. Problems Solved
+
+- **Scattered & Random PDFs**: Replaces hundreds of fragmented, unvetted lecture slides with cohesive, syllabus-mapped handwritten summaries.
+- **Overly Theoretical Language**: Translates textbook jargon into intuitive, student-friendly explanations with memory aids.
+- **Exam Priority Blind spots**: Pinpoints repeating university exam questions (PYQs), formulas, and step-by-step circuit/mechanism derivations.
+- **Frictionless Access**: No user registration, password setup, or multi-step form hurdles. Students preview sample notes online and request free Unit 1 demo PDFs directly through WhatsApp.
+
+---
+
+## 3. Key Features
+
+- **Interactive Note Desk Showcase**: Desktop & mobile interactive subject switcher (DBMS, C++, Chemistry, Python) that previews realistic ruled-notebook pages with handwriting aesthetics, margins, formulas, and diagrams.
+- **RGPV 1st-Year Subject Directory**: Complete catalog for core first-year subjects (Chemistry BT-101, Physics BT-201, BEEE BT-104, BME BT-203, BCEM BT-204, BCE BT-205, English BT-103) with unit breakdowns and instant demo triggers.
+- **In-Depth Quality Modal**: High-fidelity modal preview allowing students to inspect handwriting clarity, diagram styling, and key topic outlines before requesting.
+- **Transparent Student Pricing**: Clear tiers for individual units (₹29 launch price), complete 5-unit subjects (₹149), and full first-year packages (₹399).
+- **Developer Series**: Concise, output-oriented programming notes (Python, C++ OOP, Web Development) with runnable snippets and viva cheat sheets.
+- **Custom Study Requests**: On-demand note creation for 2nd/3rd/4th-year engineering branches, custom syllabi, and specialized technologies (AI/ML, Cloud, Cyber Security).
+- **Adaptive Mobile UX**: Touch-optimized swipeable note cards, responsive navigation drawer, and safe-area aware sticky WhatsApp floating button.
+
+---
+
+## 4. Technology Stack
+
+| Layer                       | Technology                                                                     |
+| --------------------------- | ------------------------------------------------------------------------------ |
+| **Framework**               | [TanStack Start](https://tanstack.com/start) (Full-stack React with SSR)       |
+| **Routing**                 | [TanStack Router](https://tanstack.com/router) with type-safe route generation |
+| **Server / Runtime**        | [Nitro](https://nitro.unjs.io/) (configured with `cloudflare-module` preset)   |
+| **Bundler & Tooling**       | [Vite v8](https://vitejs.dev/) with Bun runtime                                |
+| **Styling & Design System** | [Tailwind CSS v4](https://tailwindcss.com/) with OKLCH semantic tokens         |
+| **Icons & UI Primitives**   | [Radix UI](https://www.radix-ui.com/), [Lucide React](https://lucide.dev/)     |
+| **Typography**              | Plus Jakarta Sans (UI) & Caveat (Handwritten note simulation)                  |
+| **Quality & Formatting**    | ESLint v9, Prettier                                                            |
+
+---
+
+## 5. Project Folder Structure
+
+```
+studyforge-notes-hub/
+├── .output/                 # Nitro/Vite production build output
+├── public/                  # Static assets (favicon.svg, robots.txt)
+├── src/
+│   ├── assets/              # Document asset references & scans
+│   ├── components/
+│   │   ├── studyforge/      # Core StudyForge domain components
+│   │   │   ├── DemoNotes.tsx       # RGPV sample notes showcase & preview modal
+│   │   │   ├── Faq.tsx             # Collapsible student questions
+│   │   │   ├── FinalCta.tsx        # High-impact closing call-to-action
+│   │   │   ├── Footer.tsx          # Site footer & navigation
+│   │   │   ├── Hero.tsx            # Main hero with interactive notebook switcher
+│   │   │   ├── HowItWorks.tsx      # 3-step workflow breakdown
+│   │   │   ├── Logo.tsx            # Collegiate brand emblem & typography
+│   │   │   ├── Navbar.tsx          # Responsive sticky navigation bar
+│   │   │   ├── NotePreview.tsx     # Ruled-paper note canvas renderer
+│   │   │   ├── Pricing.tsx         # Semester packages & custom request banner
+│   │   │   ├── Problem.tsx         # The semester study scramble comparison
+│   │   │   ├── Programming.tsx     # Developer & coding notes series
+│   │   │   ├── RequestAnything.tsx # Custom syllabus request section
+│   │   │   ├── Reveal.tsx          # Viewport scroll animation wrapper
+│   │   │   ├── Solution.tsx        # 6 core methodology pillars
+│   │   │   ├── StatusBadge.tsx     # High-contrast availability chips
+│   │   │   ├── Subjects.tsx        # Course catalog & B.Tech year journey
+│   │   │   ├── Trust.tsx           # Student-first standards & commitments
+│   │   │   ├── WhatsAppCta.tsx     # Type-safe prefilled WhatsApp link generator
+│   │   │   └── WhatsAppFloat.tsx   # Floating desktop badge & sticky mobile bar
+│   │   └── ui/              # Reusable Radix UI component library (accordion, dialog, etc.)
+│   ├── data/
+│   │   └── studyforge.ts    # Centralized data model: brand, subjects, plans, FAQs
+│   ├── hooks/               # Custom React hooks (e.g., use-mobile)
+│   ├── lib/                 # Utility functions (cn class merging, error reporting)
+│   ├── routes/
+│   │   ├── __root.tsx       # Root layout, HTML shell, font links, error boundary
+│   │   └── index.tsx        # Homepage route definition & SEO meta tags
+│   ├── routeTree.gen.ts     # Auto-generated TanStack route tree
+│   ├── router.tsx           # Router instance creation
+│   ├── server.ts            # Server entry wrapper
+│   ├── start.ts             # TanStack Start bootstrap
+│   └── styles.css           # Tailwind v4 theme, OKLCH palette, paper rulings
+├── AGENTS.md                # Agent rules & Lovable git history guidelines
+├── bun.lock                 # Bun dependency lockfile
+├── bunfig.toml              # Bun configuration & supply-chain settings
+├── components.json          # Shadcn component configuration
+├── eslint.config.js         # ESLint configuration
+├── package.json             # Project dependencies and script declarations
+├── tsconfig.json            # TypeScript compiler configuration
+└── vite.config.ts           # Vite + TanStack Start configuration
+```
 
-BUILD A PREMIUM LANDING PAGE FOR STUDYFORGE
+---
 
-Create a modern, premium, high-converting landing page for an academic notes and student guidance brand called:
+## 6. Prerequisites & Installation
 
-STUDYFORGE
+### Prerequisites
 
-Brand:
+- **Node.js**: v20 or higher, or **Bun**: v1.1+ (recommended for fastest local execution)
 
-StudyForge
+### Installation
 
-Parent Brand:
+Clone the repository and install dependencies:
 
-AURA_FORGE
+```bash
+# Using bun (recommended)
+bun install
 
-Brand Line:
+# Or using npm
+npm install
+```
 
-AURA_FORGE presents — StudyForge
+---
 
-Tagline:
+## 7. Local Development
 
-Simple Notes. Smart Guidance.
+Start the local development server:
 
-Hero Statement:
+```bash
+# Using bun
+bun run dev
 
-Stop Searching. Start Studying.
-
-1. CORE CONCEPT
-
-StudyForge is a student-focused academic resource service.
-
-The main purpose is to provide students with:
-
-Handwritten notes
-
-Easy-to-understand notes
-
-Unit-wise notes
-
-Subject-wise notes
-
-Exam-oriented notes
-
-Important questions
-
-PYQs
-
-Diagrams
-
-Revision material
-
-Programming notes
-
-Technical subject notes
-
-Custom-requested notes
-
-Student guidance
-
-The initial target audience is:
-
-College juniors, especially CSE-related students of SISTec / RGPV.
-
-The service should eventually support:
-
-Any semester
-
-Any year
-
-Any branch
-
-Any subject
-
-Programming languages
-
-Technical skills
-
-AI/ML
-
-Data Science
-
-Cyber Security
-
-Web Development
-
-etc.
-
-However, the initial marketing focus should clearly be on college juniors.
-
-2. PRIMARY BUSINESS GOAL
-
-This is NOT a traditional educational platform.
-
-The landing page is primarily a:
-
-LEAD GENERATION + NOTE PREVIEW WEBSITE
-
-The conversion funnel should be:
-
-Student sees landing page
-
-↓
-
-Understands the problem
-
-↓
-
-Sees available subjects
-
-↓
-
-Views demo notes
-
-↓
-
-Trusts the quality
-
-↓
-
-Clicks WhatsApp
-
-↓
-
-Requests / purchases notes
-
-The website should make contacting StudyForge extremely easy.
-
-3. BRAND PERSONALITY
-
-StudyForge should feel:
-
-Student-made
-
-Modern
-
-Gen-Z
-
-Helpful
-
-Trustworthy
-
-Minimal
-
-Premium
-
-Practical
-
-Not overly corporate
-
-Not like a coaching institute
-
-The tone should be:
-
-Simple + confident + relatable
-
-Use Hinglish occasionally for personality.
-
-Example:
-
-“No bakwaas. Just notes that actually make sense.”
-
-Do not overuse slang.
-
-4. VISUAL DESIGN
-
-Create a premium modern SaaS/EdTech-style interface.
-
-Color palette
-
-Primary:
-
-Deep Purple
-
-Supporting:
-
-Black
-
-White
-
-Soft Lavender
-
-Light Gray
-
-Very subtle purple gradients
-
-Typography
-
-Use:
-
-Inter
-
-OR
-
-Manrope
-
-OR
-
-Plus Jakarta Sans
-
-Use strong typography hierarchy.
-
-UI
-
-Use:
-
-Rounded cards
-
-16–24px border radius
-
-Soft shadows
-
-Thin borders
-
-Clean spacing
-
-Modern buttons
-
-Subtle gradients
-
-Minimal icons
-
-Avoid:
-
-Excessive gradients
-
-Neon colors
-
-Cartoonish education graphics
-
-Stock student photos
-
-Clutter
-
-Old-fashioned coaching website layouts
-
-Overall visual inspiration:
-
-Modern SaaS + Notion + Gen-Z EdTech
-
-5. NAVBAR
-
-Create a clean sticky navbar.
-
-Left:
-
-StudyForge
-
-Small text underneath or beside it:
-
-by AURA_FORGE
-
-Navigation:
-
-Home
-
-Demo Notes
-
-Subjects
-
-How It Works
-
-FAQ
-
-Right CTA:
-
-📲 Get Notes
-
-On mobile:
-
-Hamburger menu
-
-Sticky WhatsApp CTA
-
-Navbar should become slightly blurred/translucent while scrolling.
-
-6. HERO SECTION
-
-Create a visually impressive hero section.
-
-Small badge:
-
-🎓 Made for College Students
-
-Brand:
-
-AURA_FORGE presents
-
-STUDYFORGE
-
-Tagline:
-
-Simple Notes. Smart Guidance.
-
-Main headline:
-
-Stop Searching. Start Studying.
-
-Supporting text:
-
-Easy-to-understand handwritten notes, exam-ready material and technical resources — made for students, by students.
-
-CTA buttons:
-
-Primary:
-
-📲 Get Notes on WhatsApp
-
-Secondary:
-
-👀 View Demo Notes
-
-Below CTA:
-
-Currently focused on SISTec / RGPV juniors
-
-7. HERO VISUAL
-
-Instead of a generic stock image, create a beautiful visual representation of StudyForge notes.
-
-Show 3–4 overlapping digital note cards.
-
-Example:
-
-Card 1:
-
-DBMS
-
-Normalization
-
-Card 2:
-
-C++
-
-OOP Concepts
-
-Card 3:
-
-Engineering Physics
-
-Wave Optics
-
-Card 4:
-
-Python
-
-Functions
-
-Cards should look like clean handwritten-note previews.
-
-Use:
-
-Handwritten-style headings
-
-Highlighted keywords
-
-Diagrams
-
-Arrows
-
-Small formulas
-
-Check marks
-
-Important badges
-
-Make the visual look authentic but DO NOT copy copyrighted textbook pages.
-
-8. PROBLEM SECTION
-
-Heading:
-
-Tired of searching for the “right” notes?
-
-Supporting text:
-
-Every semester starts with the same problem.
-
-Create four pain-point cards:
-
-📄 Random PDFs
-
-Hundreds of files. Still don't know which one to study.
-
-🧠 Complicated Language
-
-Notes that explain a simple concept in the most complicated way possible.
-
-🔍 What Should I Study?
-
-No idea what is important for exams.
-
-💬 Asking Everyone
-
-Friends, seniors, WhatsApp groups, Telegram... still confused.
-
-Then show:
-
-So we made it simple.
-
-9. SOLUTION SECTION
-
-Heading:
-
-Notes that actually make sense.
-
-Create six feature cards.
-
-✍️ Handwritten
-
-Clean and structured handwritten notes.
-
-🧠 Easy Language
-
-Concepts explained in simple student-friendly language.
-
-📚 Unit-Wise
-
-Study exactly what you need.
-
-🎯 Exam Ready
-
-Definitions, diagrams, important questions and key points.
-
-💻 Tech & Coding
-
-Programming and technical topics are also available.
-
-📝 Custom Requests
-
-Can't find your topic? Just ask.
-
-10. JUNIOR FOCUS
-
-Create a highly visible section specifically for juniors.
-
-Heading:
-
-Starting with your semester.
-
-Subheading:
-
-Focused first on the subjects our juniors actually study.
-
-Add a small badge:
-
-SISTec / RGPV — CSE
-
-Use two tabs:
-
-I SEM
-
-and
-
-II SEM
-
-11. SUBJECT LIST
-
-Use the provided reference image as the basis for the junior subject structure.
-
-I-SEM
-
-BT-101
-
-Engineering Chemistry
-
-BT-202
-
-Mathematics-II
-
-BT-103
-
-English for Communication
-
-BT-104
-
-Basic Electrical & Electronics Engineering
-
-BT-105
-
-Engineering Graphics
-
-BT-106
-
-Manufacturing Practices
-
-BT-107
-
-Evaluation of Internship-I
-
-BT-108
-
-Rural Outreach
-
-II-SEM
-
-BT-201
-
-Engineering Physics
-
-BT-102
-
-Mathematics-I
-
-BT-203
-
-Basic Mechanical Engineering
-
-BT-204
-
-Basic Civil Engineering & Mechanics
-
-BT-205
-
-Basic Computer Engineering
-
-BT-206
-
-Language Lab & Seminars
-
-BT-107
-
-Evaluation of Internship-I
-
-Do not falsely claim every listed subject has complete notes.
-
-Each subject should support status badges:
-
-Demo Available
-
-Available
-
-Coming Soon
-
-Request
-
-12. DEMO NOTES SECTION
-
-This is one of the most important sections.
-
-Heading:
-
-See Before You Get It. 👀
-
-Subheading:
-
-Check the notes yourself. Like what you see? Just contact us.
-
-Create a premium demo gallery.
-
-Each card should contain:
-
-Subject
-
-Topic
-
-Note preview
-
-Availability badge
-
-View Demo button
-
-Example demo topics:
-
-Engineering Physics
-
-Wave Optics
-
-Mathematics
-
-Differential Equations
-
-Basic Computer Engineering
-
-Number System
-
-C++
-
-Object-Oriented Programming
-
-Python
-
-Functions & Lists
-
-DBMS
-
-Normalization
-
-Machine Learning
-
-Linear Regression
-
-Use original demo-note mockups/placeholders.
-
-Do not use copyrighted textbook scans.
-
-13. DEMO PREVIEW MODAL
-
-When the user clicks:
-
-View Demo
-
-Open a beautiful fullscreen/lightbox modal.
-
-Display:
-
-Large note preview
-
-Subject
-
-Topic
-
-Short description
-
-CTA
-
-CTA:
-
-📲 Want the Complete Notes?
-
-Clicking it opens WhatsApp.
-
-Add:
-
-← Back to Notes
-
-14. REQUEST ANYTHING SECTION
-
-Create a strong section showing that StudyForge isn't limited to semester subjects.
-
-Heading:
-
-Can't find what you're looking for?
-
-Large statement:
-
-Just ask.
-
-Supporting text:
-
-Send us the subject, topic, unit or programming language you're looking for.
-
-Create topic chips:
-
-C
-
-C++
-
-Python
-
-Java
-
-JavaScript
-
-HTML
-
-CSS
-
-SQL
-
-DSA
-
-DBMS
-
-Operating Systems
-
-Computer Networks
-
-Machine Learning
-
-Artificial Intelligence
-
-Data Science
-
-Cyber Security
-
-Cloud Computing
-
-Web Development
-
-Git & GitHub
-
-CTA:
-
-📲 Request Custom Notes
-
-15. HOW IT WORKS
-
-Heading:
-
-Getting your notes is stupidly simple.
-
-Three steps:
-
-01 — Tell Us
-
-Send your semester, subject or topic on WhatsApp.
-
-02 — Check the Demo
-
-We'll show you the available notes or relevant preview.
-
-03 — Get Your Notes
-
-Once confirmed, you'll receive the required material.
-
-Add:
-
-No complicated registration. No unnecessary forms.
-
-16. TRUST SECTION
-
-Do NOT create fake testimonials or fake statistics.
-
-Instead create a simple trust section:
-
-Made for students. By students.
-
-Text:
-
-StudyForge is built around one simple idea: students shouldn't have to waste hours searching for understandable study material.
-
-Three trust points:
-
-Simple
-
-Easy language and clean explanations.
-
-Practical
-
-Focused on actual study requirements.
-
-Accessible
-
-Need something? Just ask.
-
-17. WHATSAPP CTA
-
-Every major CTA must connect to WhatsApp.
-
-Use placeholder:
-
-[YOUR_WHATSAPP_NUMBER]
-
-Generate:
-
-https://wa.me/[YOUR_WHATSAPP_NUMBER]
-
-Do not display the raw URL.
-
-Use pre-filled message:
-
-Hi StudyForge! 👋 I want to check the available notes.
-
-Then:
-
-Semester:
-
-Subject:
-
-Topic:
-
-18. FLOATING WHATSAPP BUTTON
-
-Create a floating WhatsApp button at the bottom-right.
-
-Desktop:
-
-Circular button with:
-
-WhatsApp icon
-
-Hover:
-
-Get Notes
-
-Mobile:
-
-Create a sticky bottom bar:
-
-📲 Get Notes on WhatsApp
-
-This should remain visible while scrolling.
-
-19. FINAL CTA
-
-Create a visually strong final CTA section.
-
-Headline:
-
-Your next exam doesn't need another random PDF.
-
-Subheading:
-
-Tell us what you're studying. We'll help you find the right notes.
-
-Buttons:
-
-📲 Get Notes
-
-👀 View Demo
-
-Below:
-
-StudyForge
-
-Simple Notes. Smart Guidance.
-
-20. FAQ
-
-Create an interactive accordion.
-
-Are these official college notes?
-
-No. StudyForge provides independently prepared student-friendly notes for learning and exam preparation.
-
-Can I see the notes before getting them?
-
-Yes. Selected topics have demo previews.
-
-Can I request a specific topic?
-
-Yes. Send the topic, unit or subject on WhatsApp.
-
-Do you provide programming notes?
-
-Yes. Programming and technical topics can also be requested.
-
-Do you provide notes for other branches?
-
-The initial focus is on the junior/CSE-related curriculum. Additional branches can be added based on demand.
-
-What if my topic isn't listed?
-
-Just contact us and send the topic. We'll check availability.
-
-21. FOOTER
-
-Footer should be minimal.
-
-Logo:
-
-StudyForge
-
-Text:
-
-Simple Notes. Smart Guidance.
-
-Small:
-
-by AURA_FORGE
-
-Links:
-
-Home
-
-Demo Notes
-
-Subjects
-
-Request Notes
-
-FAQ
-
-WhatsApp
-
-Copyright:
-
-© 2026 StudyForge. Built for students.
-
-22. RESPONSIVE DESIGN
-
-Mobile-first is extremely important.
-
-Students will primarily open this website through:
-
-WhatsApp
-
-Instagram
-
-College groups
-
-QR codes
-
-On mobile:
-
-Hero CTA must appear immediately
-
-Demo cards become horizontal swipe cards
-
-Subject cards become single-column
-
-Demo modal must work perfectly
-
-WhatsApp CTA must remain visible
-
-Sticky bottom WhatsApp button
-
-No horizontal overflow
-
-Fast loading
-
-Desktop should still look premium.
-
-23. MICRO-INTERACTIONS
-
-Use subtle animations:
-
-Fade-up on scroll
-
-Card hover
-
-Button hover
-
-Slight card movement
-
-Smooth modal animation
-
-Smooth scrolling
-
-Navbar blur on scroll
-
-Do not over-animate.
-
-Performance is more important than animation.
-
-24. SEO
-
-Add SEO metadata.
-
-Title:
-
-StudyForge — Simple Notes. Smart Guidance.
-
-Description:
-
-Handwritten, easy-to-understand and exam-ready notes for college students. Get subject notes, programming notes and custom study material through StudyForge.
-
-Keywords:
-
-college notes
-
-handwritten notes
-
-RGPV notes
-
-SISTec notes
-
-CSE notes
-
-engineering notes
-
-programming notes
-
-exam notes
-
-student notes
-
-StudyForge
-
-25. CONTENT MANAGEMENT
-
-Structure the code so it is easy to update:
-
-Brand name
-
-WhatsApp number
-
-Subject list
-
-Subject status
-
-Demo note images
-
-Demo topics
-
-CTA messages
-
-Keep these in centralized data/constants where possible.
-
-Do NOT scatter hardcoded values throughout components.
-
-26. IMPORTANT LEGAL / TRUST RULES
-
-Never fabricate:
-
-Student numbers
-
-Reviews
-
-Testimonials
-
-College partnerships
-
-RGPV endorsement
-
-SISTec endorsement
-
-Faculty endorsement
-
-Awards
-
-Success rates
-
-Do not claim:
-
-“Official RGPV Notes”
-
-Instead use:
-
-“Notes for RGPV students”
-
-or:
-
-“Student-friendly notes for RGPV curriculum.”
-
-27. CONVERSION FLOW
-
-The entire page must follow:
-
-PROBLEM
-
-Students can't find good notes.
-
-↓
-
-SOLUTION
-
-StudyForge provides simple notes.
-
-↓
-
-PROOF
-
-Show actual demo notes.
-
-↓
-
-RELEVANCE
-
-Show their current subjects.
-
-↓
-
-FLEXIBILITY
-
-Allow custom topic requests.
-
-↓
-
-ACTION
-
-WhatsApp StudyForge.
-
-28. MOST IMPORTANT UX RULE
-
-The user should understand the entire service within 5 seconds.
-
-They should immediately know:
-
-“This is a notes service for students.”
-
-“I can see demo notes.”
-
-“If I like them, I can WhatsApp them.”
-
-Do not make the user create an account.
-
-Do not add unnecessary login/signup.
-
-Do not build a complex dashboard.
-
-This is a conversion-focused landing page, not an LMS.
-
-29. FINAL DESIGN FEEL
-
-The final result should feel like:
-
-A premium student startup
-
-not:
-
-a boring college notes website.
-
-Think:
-
-Notion × modern EdTech × Gen-Z startup
-
-Clean.
-
-Minimal.
-
-Useful.
-
-Trustworthy.
-
-Fast.
-
-The website should be good enough to share directly in a college WhatsApp group with the message:
-
-“Jisko notes chahiye, yaha demo dekh lo 👀”
-
-FINAL IMPLEMENTATION REQUIREMENT
-
-Build the complete responsive landing page now.
-
-Include:
-
-Sticky navbar
-
-Hero section
-
-Problem section
-
-Features
-
-Junior subjects
-
-Demo notes gallery
-
-Demo preview modal
-
-Custom request section
-
-How it works
-
-Trust section
-
-FAQ accordion
-
-Final CTA
-
-Footer
-
-Floating WhatsApp button
-
-Mobile sticky WhatsApp CTA
-
-Smooth animations
-
-Responsive design
-
-SEO metadata
-
-Use realistic placeholder demo-note images and make them easy to replace later.
-
-The final page must be polished, production-quality and conversion-focused.
-
-PRIMARY CTA
-
-📲 Get Notes on WhatsApp
-
-SECONDARY CTA
-
-👀 View Demo Notes
-
-BRAND
-
-StudyForge
-
-AURA_FORGE presents — StudyForge
-
-Simple Notes. Smart Guidance.
-
-This project was built with [Lovable](https://lovable.dev).
-
-## Build with Lovable
-
-Continue developing this project in the [Lovable editor](https://lovable.dev/projects/09b98484-a925-49b5-ac6c-abdf1182acba).
-
-- **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: every change made in Lovable is committed straight to this repository.
-- **Full ownership**: this code is yours. Push to `main` on GitHub and your changes sync back into Lovable, ready for your next prompt.
-
-## Development
-
-Prefer working locally? You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
-
-```sh
-git clone <this-repository-url>
-cd <repository-name>
-npm i
+# Or using npm
 npm run dev
 ```
+
+The application will start with Vite HMR and TanStack Start SSR enabled. If port `8080` is occupied, Vite will automatically increment to port `8081` (e.g. `http://localhost:8081/`).
+
+---
+
+## 8. Available Scripts
+
+| Command             | Action                                                       |
+| ------------------- | ------------------------------------------------------------ |
+| `bun run dev`       | Starts the Vite development server with SSR                  |
+| `bun run build`     | Compiles client and SSR bundles with Nitro Cloudflare preset |
+| `bun run build:dev` | Compiles with development mode enabled                       |
+| `bun run preview`   | Previews the compiled production bundle locally              |
+| `bun run lint`      | Runs ESLint checks across all TypeScript and React files     |
+| `bun run format`    | Formats all files according to `.prettierrc` specifications  |
+
+---
+
+## 9. Environment Configuration
+
+The application operates as a client-first, server-rendered static/edge web hub and does not require complex database credentials for development.
+
+When connecting external services (e.g., analytics or error tracking), define variables in a `.env.local` file:
+
+```env
+# Example environment variables (do not commit real secrets)
+VITE_APP_TITLE="StudyForge"
+VITE_CONTACT_WHATSAPP="917869461895"
+```
+
+All public configuration (WhatsApp phone number, syllabus catalog, pricing plans, and FAQs) is cleanly decoupled and centrally managed in [`src/data/studyforge.ts`](src/data/studyforge.ts).
+
+---
+
+## 10. Deployment
+
+The project is built using Nitro with the `cloudflare-module` preset.
+
+To build and deploy to Cloudflare Pages or Cloudflare Workers:
+
+```bash
+# 1. Generate the production build
+bun run build
+
+# 2. Deploy using Wrangler or Nitro
+npx wrangler pages deploy .output/public
+```
+
+---
+
+## 11. Design & UI/UX Principles
+
+- **Authentic Student Feel**: Rather than relying on generic AI SaaS gradients and glowing floating orbs, the design uses a scholarly indigo palette, clean physical drop shadows, and authentic ruled-notebook paper styling.
+- **Legible Typography**: Built on Plus Jakarta Sans with crisp hierarchical contrast and Caveat cursive accents for handwritten callouts.
+- **Friction-Free Funnel**: Every subject, unit, and pricing card triggers a tailored prefilled WhatsApp message with the exact subject and requirement already filled in.
+- **Accessibility & Motion**: Adheres to `prefers-reduced-motion` settings and maintains WCAG-compliant text contrast ratios across all cards and status badges.

@@ -14,10 +14,9 @@ export function Footer() {
     <footer className="border-t border-border bg-card pb-28 sm:pb-10">
       <div className="mx-auto flex max-w-6xl flex-col gap-8 px-4 py-12 sm:px-6 md:flex-row md:items-start md:justify-between">
         <div>
-          <Logo markClassName="h-11 w-11" />
-          <p className="font-hand mt-3 text-xl text-muted-foreground">{BRAND.tagline}</p>
+          <Logo markClassName="h-10 w-10" />
+          <p className="font-hand mt-2.5 text-lg text-muted-foreground">{BRAND.tagline}</p>
         </div>
-
 
         <nav aria-label="Footer">
           <ul className="flex flex-wrap gap-x-6 gap-y-2 text-sm text-muted-foreground">

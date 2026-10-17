@@ -105,7 +105,8 @@ Subject:`,
     featured: true,
     description: "Everything a 1st-year B.Tech student needs, in one go.",
     cta: "Get Complete 1st Year Notes",
-    message: "Hi StudyForge! I want the Complete 1st Year Notes Package (Launch Price ₹399, regular ₹499).",
+    message:
+      "Hi StudyForge! I want the Complete 1st Year Notes Package (Launch Price ₹399, regular ₹499).",
     points: [
       "5 common 1st-year subjects",
       "Complete subject-wise notes",
@@ -211,11 +212,7 @@ Please share the available options.`,
 ];
 
 export type SubjectStatus =
-  | "Demo Available"
-  | "Available"
-  | "Coming Soon"
-  | "Request"
-  | "Notes Available";
+  "Demo Available" | "Available" | "Coming Soon" | "Request" | "Notes Available";
 
 export type Subject = { code: string; name: string; unit: string; status: SubjectStatus };
 
@@ -353,7 +350,11 @@ export const DEMO_NOTES: DemoNote[] = [
     description:
       "Classification and properties of engineering materials, ferrous and non-ferrous metals, alloys and composites — compact tables and comparisons.",
     accent: "lavender",
-    points: ["Material classification chart", "Properties comparison tables", "Exam-style questions"],
+    points: [
+      "Material classification chart",
+      "Properties comparison tables",
+      "Exam-style questions",
+    ],
   },
   {
     id: "bcem-unit-1-building-materials",
@@ -434,10 +435,22 @@ export const PROBLEMS = [
 
 export const FEATURES = [
   { icon: "✍️", title: "Handwritten", text: "Clean and structured handwritten notes." },
-  { icon: "🧠", title: "Easy Language", text: "Concepts explained in simple student-friendly language." },
+  {
+    icon: "🧠",
+    title: "Easy Language",
+    text: "Concepts explained in simple student-friendly language.",
+  },
   { icon: "📚", title: "Unit-Wise", text: "Study exactly what you need." },
-  { icon: "🎯", title: "Exam Ready", text: "Definitions, diagrams, important questions and key points." },
-  { icon: "💻", title: "Tech & Coding", text: "Programming and technical topics are also available." },
+  {
+    icon: "🎯",
+    title: "Exam Ready",
+    text: "Definitions, diagrams, important questions and key points.",
+  },
+  {
+    icon: "💻",
+    title: "Tech & Coding",
+    text: "Programming and technical topics are also available.",
+  },
   { icon: "📝", title: "Custom Requests", text: "Can't find your topic? Just ask." },
 ];
 
@@ -464,7 +477,11 @@ export const REQUEST_TOPICS = [
 ];
 
 export const STEPS = [
-  { number: "01", title: "Explore", text: "Find your RGPV subject, programming topic or custom requirement." },
+  {
+    number: "01",
+    title: "Explore",
+    text: "Find your RGPV subject, programming topic or custom requirement.",
+  },
   {
     number: "02",
     title: "Get a Demo / Choose Notes",
@@ -493,7 +510,10 @@ export const FAQS = [
     a: "Yes. For RGPV subjects we send a free Unit 1 demo on WhatsApp so you can check the quality first. Programming, technical and custom notes are paid and don't include a free demo.",
   },
   { q: "Can I request a specific topic?", a: "Yes. Send the topic, unit or subject on WhatsApp." },
-  { q: "Do you provide programming notes?", a: "Yes. Programming and technical topics can also be requested." },
+  {
+    q: "Do you provide programming notes?",
+    a: "Yes. Programming and technical topics can also be requested.",
+  },
   {
     q: "Do you provide notes for other branches?",
     a: "The initial focus is on the junior/CSE-related curriculum. Additional branches can be added based on demand.",

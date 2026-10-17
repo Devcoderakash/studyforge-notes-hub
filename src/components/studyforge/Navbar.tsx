@@ -28,13 +28,12 @@ export function Navbar() {
       <nav className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6">
         <a
           href="#home"
-          className="flex items-center transition-transform hover:scale-[1.02]"
+          className="flex items-center transition-transform hover:opacity-90"
           onClick={() => setOpen(false)}
           aria-label={`${BRAND.name} home`}
         >
           <Logo />
         </a>
-
 
         <ul className="hidden items-center gap-1 md:flex">
           {NAV_LINKS.map((link) => (

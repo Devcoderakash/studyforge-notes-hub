@@ -19,17 +19,17 @@ export function WhatsAppFloat() {
         target="_blank"
         rel="noopener noreferrer"
         aria-label="Get notes on WhatsApp"
-        className="group fixed right-6 bottom-6 z-50 hidden items-center gap-0 rounded-full bg-whatsapp py-4 pr-4 pl-4 font-semibold text-whatsapp-foreground shadow-glow transition-all duration-300 hover:gap-2 hover:pr-6 sm:inline-flex"
+        className="group fixed right-6 bottom-6 z-50 hidden items-center gap-0 rounded-full bg-whatsapp p-3.5 font-semibold text-whatsapp-foreground shadow-lg transition-all duration-300 hover:gap-2 hover:pr-5 hover:shadow-xl sm:inline-flex"
       >
-        <WhatsAppIcon className="h-6 w-6" />
-        <span className="max-w-0 overflow-hidden text-sm whitespace-nowrap transition-all duration-300 group-hover:max-w-[7rem]">
+        <WhatsAppIcon className="h-5 w-5" />
+        <span className="max-w-0 overflow-hidden text-sm whitespace-nowrap transition-all duration-300 group-hover:max-w-[6.5rem]">
           Get Notes
         </span>
       </a>
 
       {/* Mobile sticky bottom bar */}
-      <div className="fixed inset-x-0 bottom-0 z-50 border-t border-border bg-background/90 p-3 backdrop-blur-xl sm:hidden">
-        <WhatsAppCta variant="whatsapp" size="lg" className="w-full">
+      <div className="fixed inset-x-0 bottom-0 z-50 border-t border-border/80 bg-background/95 p-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] backdrop-blur-md sm:hidden">
+        <WhatsAppCta variant="whatsapp" size="md" className="w-full font-bold shadow-sm">
           📲 Get Notes on WhatsApp
         </WhatsAppCta>
       </div>

@@ -6,24 +6,23 @@ export function LogoMark({ className }: { className?: string | undefined }) {
   return (
     <span
       className={cn(
-        "bg-gradient-primary relative inline-flex items-center justify-center overflow-hidden rounded-[0.9rem] shadow-[0_6px_18px_-8px_hsl(var(--primary)/0.7)]",
+        "relative inline-flex items-center justify-center overflow-hidden rounded-xl bg-primary text-primary-foreground shadow-sm",
         "h-10 w-10",
         className,
       )}
       aria-hidden="true"
     >
-      <span className="absolute -top-4 -right-4 h-9 w-9 rounded-full bg-white/25 blur-md" />
-      <svg viewBox="0 0 32 32" className="relative h-6 w-6" fill="none">
+      <svg viewBox="0 0 32 32" className="relative h-5 w-5" fill="none">
         {/* book */}
         <path
           d="M4 8.5c3.6-1.6 7.2-1.6 10.8 0v17c-3.6-1.6-7.2-1.6-10.8 0v-17Z"
           fill="currentColor"
-          className="text-primary-foreground/85"
+          className="text-primary-foreground/90"
         />
         <path
           d="M17.2 8.5c3.6-1.6 7.2-1.6 10.8 0v17c-3.6-1.6-7.2-1.6-10.8 0v-17Z"
           fill="currentColor"
-          className="text-primary-foreground/55"
+          className="text-primary-foreground/60"
         />
         {/* spark */}
         <path

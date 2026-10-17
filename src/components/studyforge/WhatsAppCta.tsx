@@ -14,18 +14,18 @@ type Props = {
 };
 
 const variants = {
-  primary:
-    "bg-gradient-primary text-primary-foreground shadow-glow hover:brightness-110 active:scale-[0.98]",
-  whatsapp: "bg-whatsapp text-whatsapp-foreground shadow-soft hover:brightness-105 active:scale-[0.98]",
+  primary: "bg-primary text-primary-foreground shadow-sm hover:bg-primary/95 active:scale-[0.98]",
+  whatsapp:
+    "bg-whatsapp text-whatsapp-foreground shadow-sm hover:brightness-105 active:scale-[0.98]",
   outline:
-    "border border-border bg-card text-foreground shadow-soft hover:border-primary/40 hover:bg-accent",
-  ink: "bg-ink text-ink-foreground hover:brightness-125 active:scale-[0.98]",
+    "border border-border bg-card text-foreground shadow-sm hover:border-primary/40 hover:bg-accent",
+  ink: "bg-ink text-ink-foreground hover:bg-ink/90 active:scale-[0.98]",
 } as const;
 
 const sizes = {
-  sm: "h-10 px-4 text-sm",
-  md: "h-12 px-6 text-sm",
-  lg: "h-14 px-7 text-base",
+  sm: "h-9 px-3.5 text-xs font-semibold rounded-lg",
+  md: "h-11 px-5 text-sm font-semibold rounded-xl",
+  lg: "h-12 px-6 text-sm font-semibold rounded-xl sm:text-base",
 } as const;
 
 export function WhatsAppCta({
@@ -44,7 +44,7 @@ export function WhatsAppCta({
       rel="noopener noreferrer"
       aria-label={ariaLabel}
       className={cn(
-        "inline-flex items-center justify-center gap-2 rounded-2xl font-semibold transition-all duration-200",
+        "inline-flex items-center justify-center gap-2 transition-all duration-200",
         variants[variant],
         sizes[size],
         className,

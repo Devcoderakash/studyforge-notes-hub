@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { ArrowLeft, X } from "lucide-react";
 import { RGPV_DEMO_NOTES, demoRequestMessage, type DemoNote } from "@/data/studyforge";
 import { NotePreview } from "./NotePreview";
@@ -8,7 +8,7 @@ import { Reveal } from "./Reveal";
 
 function Tag({ children }: { children: React.ReactNode }) {
   return (
-    <span className="inline-flex rounded-full border border-border bg-secondary px-2.5 py-1 text-[0.65rem] font-bold tracking-wide text-muted-foreground uppercase">
+    <span className="inline-flex rounded-md border border-border bg-secondary/80 px-2 py-0.5 text-[0.65rem] font-semibold tracking-wide text-muted-foreground uppercase">
       {children}
     </span>
   );
@@ -18,28 +18,27 @@ export function DemoNotes() {
   const [openNote, setOpenNote] = useState<DemoNote | null>(null);
 
   return (
-    <section id="demo-notes" className="bg-secondary/50 py-16 sm:py-24">
+    <section id="demo-notes" className="py-16 sm:py-20">
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <Reveal className="max-w-2xl">
-          <h2 className="text-3xl font-extrabold tracking-tight text-balance sm:text-4xl">
-            RGPV Notes — See the Quality First 👀
+          <span className="text-xs font-bold tracking-wider text-primary uppercase">
+            Sample Study Notes
+          </span>
+          <h2 className="mt-2 text-2xl font-extrabold tracking-tight text-balance sm:text-3xl lg:text-4xl">
+            RGPV Notes — Review Quality Before Deciding
           </h2>
-          <p className="mt-3 text-base text-muted-foreground">
-            Want to see the quality first? Get a free Unit 1 demo directly on WhatsApp — no signup,
-            no forms.
+          <p className="mt-2.5 text-base text-muted-foreground">
+            Review handwritten excerpts below or receive the full Unit 1 PDF demo on WhatsApp — no
+            account or signup needed.
           </p>
         </Reveal>
 
         {/* Mobile: horizontal swipe cards. Desktop: grid. */}
-        <div className="no-scrollbar mt-10 -mx-4 flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-4 sm:mx-0 sm:grid sm:grid-cols-2 sm:overflow-visible sm:px-0 lg:grid-cols-3">
+        <div className="no-scrollbar mt-8 -mx-4 flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-4 sm:mx-0 sm:grid sm:grid-cols-2 sm:overflow-visible sm:px-0 lg:grid-cols-3">
           {RGPV_DEMO_NOTES.map((note, i) => (
-            <Reveal
-              key={note.id}
-              delay={i * 50}
-              className="min-w-[82%] snap-center sm:min-w-0"
-            >
-              <article className="flex h-full flex-col rounded-3xl border border-border bg-card p-4 shadow-soft transition-all duration-300 hover:-translate-y-1 hover:shadow-card">
-                <div className="h-56 overflow-hidden rounded-2xl bg-secondary/60 p-2">
+            <Reveal key={note.id} delay={i * 50} className="min-w-[84%] snap-center sm:min-w-0">
+              <article className="group flex h-full flex-col rounded-2xl border border-border bg-card p-4 shadow-xs transition-all duration-200 hover:border-primary/40 hover:shadow-sm">
+                <div className="h-56 overflow-hidden rounded-xl bg-secondary/40 p-2">
                   <NotePreview
                     subject={note.subject}
                     topic={note.topic}
@@ -50,31 +49,30 @@ export function DemoNotes() {
                     size="sm"
                   />
                 </div>
-                <div className="flex flex-1 flex-col px-2 pt-4">
+                <div className="flex flex-1 flex-col px-1 pt-3.5">
                   <div className="flex items-start justify-between gap-2">
                     <div>
-                      <p className="text-[0.7rem] font-bold tracking-widest text-primary uppercase">
+                      <span className="font-mono text-xs font-semibold tracking-wider text-primary uppercase">
                         {note.subject}
-                      </p>
-                      <h3 className="mt-1 text-base font-bold">{note.topic}</h3>
+                      </span>
+                      <h3 className="mt-1 text-sm font-bold text-foreground sm:text-base">
+                        {note.topic}
+                      </h3>
                     </div>
                     <StatusBadge status={note.status} />
                   </div>
 
-                  <div className="mt-3 flex flex-wrap gap-1.5">
+                  <div className="mt-2.5 flex flex-wrap gap-1.5">
                     <Tag>RGPV</Tag>
                     {note.units ? <Tag>{note.units} Units</Tag> : null}
                     <Tag>Handwritten</Tag>
                     <Tag>Exam Ready</Tag>
                   </div>
 
-                  <p className="mt-3 text-[0.7rem] font-bold tracking-wide text-whatsapp uppercase">
-                    Free Unit 1 Demo
-                  </p>
-
-                  <div className="mt-4 space-y-2">
+                  <div className="mt-auto space-y-2 pt-4">
                     <WhatsAppCta
                       variant="whatsapp"
+                      size="sm"
                       className="w-full"
                       message={demoRequestMessage(note.subject)}
                       ariaLabel={`Get free Unit 1 demo for ${note.subject} on WhatsApp`}
@@ -84,7 +82,7 @@ export function DemoNotes() {
                     <button
                       type="button"
                       onClick={() => setOpenNote(note)}
-                      className="inline-flex h-11 w-full items-center justify-center rounded-2xl border border-border bg-secondary text-sm font-semibold transition-colors hover:border-primary/40 hover:bg-accent"
+                      className="inline-flex h-9 w-full items-center justify-center rounded-lg border border-border bg-secondary/60 text-xs font-semibold text-foreground transition-colors hover:border-primary/40 hover:bg-accent"
                     >
                       Preview Quality
                     </button>
@@ -102,23 +100,31 @@ export function DemoNotes() {
 }
 
 function DemoModal({ note, onClose }: { note: DemoNote; onClose: () => void }) {
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") onClose();
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [onClose]);
+
   return (
     <div
       role="dialog"
       aria-modal="true"
       aria-label={`${note.subject} — ${note.topic} preview`}
-      className="fixed inset-0 z-[60] flex items-end justify-center bg-ink/70 p-0 backdrop-blur-sm duration-200 animate-in fade-in sm:items-center sm:p-6"
+      className="fixed inset-0 z-[60] flex items-end justify-center bg-black/60 p-0 backdrop-blur-xs duration-200 animate-in fade-in sm:items-center sm:p-4"
       onClick={onClose}
     >
       <div
         onClick={(e) => e.stopPropagation()}
-        className="max-h-[92vh] w-full max-w-4xl overflow-y-auto rounded-t-3xl border border-border bg-background p-4 shadow-card duration-300 animate-in slide-in-from-bottom-6 sm:rounded-3xl sm:p-6"
+        className="max-h-[90vh] w-full max-w-4xl overflow-y-auto rounded-t-2xl border border-border bg-card p-4 shadow-xl duration-300 animate-in slide-in-from-bottom-4 sm:rounded-2xl sm:p-6"
       >
-        <div className="flex items-center justify-between gap-3">
+        <div className="flex items-center justify-between gap-3 border-b border-border pb-3">
           <button
             type="button"
             onClick={onClose}
-            className="inline-flex items-center gap-2 rounded-xl px-3 py-2 text-sm font-semibold text-muted-foreground transition-colors hover:bg-accent hover:text-accent-foreground"
+            className="inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs font-semibold text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
           >
             <ArrowLeft className="h-4 w-4" /> Back to Notes
           </button>
@@ -126,14 +132,14 @@ function DemoModal({ note, onClose }: { note: DemoNote; onClose: () => void }) {
             type="button"
             onClick={onClose}
             aria-label="Close preview"
-            className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-border bg-card"
+            className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-border bg-background text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
           >
             <X className="h-4 w-4" />
           </button>
         </div>
 
-        <div className="mt-4 grid gap-6 lg:grid-cols-[1.15fr_0.85fr]">
-          <div className="min-h-[320px] rounded-3xl bg-secondary/60 p-3 sm:min-h-[420px]">
+        <div className="mt-5 grid gap-6 lg:grid-cols-[1.15fr_0.85fr]">
+          <div className="min-h-[300px] rounded-xl bg-secondary/50 p-2 sm:min-h-[400px]">
             <NotePreview
               subject={note.subject}
               topic={note.topic}
@@ -146,11 +152,13 @@ function DemoModal({ note, onClose }: { note: DemoNote; onClose: () => void }) {
           </div>
           <div className="flex flex-col">
             <StatusBadge status={note.status} className="self-start" />
-            <p className="mt-4 text-[0.7rem] font-bold tracking-widest text-primary uppercase">
+            <span className="mt-3 font-mono text-xs font-bold tracking-wider text-primary uppercase">
               {note.subject}
-            </p>
-            <h3 className="mt-1 text-2xl font-extrabold tracking-tight">{note.topic}</h3>
-            <div className="mt-3 flex flex-wrap gap-1.5">
+            </span>
+            <h3 className="mt-1 text-xl font-bold tracking-tight text-foreground sm:text-2xl">
+              {note.topic}
+            </h3>
+            <div className="mt-2.5 flex flex-wrap gap-1.5">
               <Tag>RGPV</Tag>
               {note.units ? <Tag>{note.units} Units</Tag> : null}
               <Tag>Handwritten</Tag>
@@ -158,20 +166,25 @@ function DemoModal({ note, onClose }: { note: DemoNote; onClose: () => void }) {
             </div>
             <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{note.description}</p>
 
-            <ul className="mt-5 space-y-2">
-              {note.points.map((point) => (
-                <li key={point} className="flex gap-2 text-sm text-foreground/80">
-                  <span className="text-whatsapp" aria-hidden>
-                    ✓
-                  </span>
-                  {point}
-                </li>
-              ))}
-            </ul>
+            <div className="mt-4 rounded-xl border border-border/80 bg-background/50 p-3.5">
+              <p className="text-xs font-semibold text-foreground uppercase tracking-wide">
+                Included in this unit:
+              </p>
+              <ul className="mt-2 space-y-1.5">
+                {note.points.map((point) => (
+                  <li key={point} className="flex gap-2 text-xs text-foreground/85 sm:text-sm">
+                    <span className="font-bold text-whatsapp" aria-hidden="true">
+                      ✓
+                    </span>
+                    <span>{point}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
 
-            <div className="mt-auto space-y-3 pt-6">
+            <div className="mt-auto space-y-2 pt-5">
               <WhatsAppCta
-                size="lg"
+                size="md"
                 variant="whatsapp"
                 className="w-full"
                 message={demoRequestMessage(note.subject)}
@@ -179,9 +192,8 @@ function DemoModal({ note, onClose }: { note: DemoNote; onClose: () => void }) {
               >
                 📲 Get Free Unit 1 Demo on WhatsApp
               </WhatsAppCta>
-              <p className="text-xs text-muted-foreground">
-                We send the Unit 1 demo personally on WhatsApp. Complete notes start from ₹49 per
-                unit.
+              <p className="text-center text-xs text-muted-foreground">
+                Delivered personally on WhatsApp. Full subject units start from ₹29.
               </p>
             </div>
           </div>
