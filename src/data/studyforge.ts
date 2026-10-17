@@ -98,7 +98,7 @@ Subject:`,
   {
     id: "first-year",
     name: "Complete 1st Year Package",
-    price: "₹399",
+    price: "₹469",
     originalPrice: "₹499",
     priceNote: "Launch Price",
     badge: "BEST VALUE",
@@ -106,7 +106,7 @@ Subject:`,
     description: "Everything a 1st-year B.Tech student needs, in one go.",
     cta: "Get Complete 1st Year Notes",
     message:
-      "Hi StudyForge! I want the Complete 1st Year Notes Package (Launch Price ₹399, regular ₹499).",
+      "Hi StudyForge! I want the Complete 1st Year Notes Package (Launch Price ₹469, regular ₹499).",
     points: [
       "5 common 1st-year subjects",
       "Complete subject-wise notes",
